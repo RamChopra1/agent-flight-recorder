@@ -109,9 +109,9 @@ def my_agent(task: str, *, model=None, system_prompt=None):
 | `text_tool_call` | the model wrote a tool call as text (`{"name": "write_file", ...}` or `read_file(path=...)`) instead of making it |
 | `no_tool_use` | tools were offered but the model answered without calling any of them |
 
-The last two came from real runs. On Ollama, llama3.1 answered the research task from memory without
-searching, and on the file task it wrote a `write_file` call as text, so the file was never written.
-Neither run looked broken to the first six detectors, because both ended with an answer.
+`text_tool_call` came from a real run: on Ollama, llama3.1 wrote a `write_file` call as text on the
+file task, so the file was never written, and the run still ended "ok". `no_tool_use` covers the
+related case of a model that ignores its tools entirely.
 qwen2.5:7b did the same file task correctly (read, then write). Try them offline with
 `research_agent.py --fake skip` and `file_agent.py --fake text_call`.
 

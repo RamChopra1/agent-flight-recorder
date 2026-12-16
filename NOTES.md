@@ -80,8 +80,10 @@ if runs get long.
 
 ## First real runs (2026-12-16, ram's Mac, Ollama)
 
-- llama3.1 (8B), research agent: answered from memory, never called `search`; the answer was
-  generic. llama3.1, file agent: wrote `{"name": "write_file", "parameters": {...}}` as its reply
+- llama3.1 (8B), research agent: called `search` once, got a link, never opened it with
+  `read_page`, and answered from its own knowledge (generic, partly off-topic). No detector flags
+  this; catching it needs a check that the answer uses the tool results (a grounding check), which
+  is future work. (I first guessed it never searched; the recorded steps showed otherwise.) llama3.1, file agent: wrote `{"name": "write_file", "parameters": {...}}` as its reply
   instead of calling the tool, so `summary.md` was never written. Both runs ended "ok" with no flags.
 - qwen2.5:7b, file agent: called `read_file` and `write_file` for real; the "summary" was a copy of
   the notes, and it read the file a second time after writing.
