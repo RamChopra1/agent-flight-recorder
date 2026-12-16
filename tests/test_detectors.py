@@ -1,0 +1,140 @@
+from factories import context, history, llm_step, make_run, tool_step
+from flightrec.detectors.bloat import context_bloat
+from flightrec.detectors.cost import cost_spike
+from flightrec.detectors.exit import no_exit
+from flightrec.detectors.loop import loop
+from flightrec.detectors.retry import retry_storm
+from flightrec.detectors.slow import slow_step
+
+
+def test_loop_flags_same_call_three_times():
+    steps = [tool_step(i) for i in range(3)]
+    (flag,) = loop(context(steps))
+    assert flag.detector == "loop"
+    assert flag.step_ids == [100, 101, 102]
+
+
+def test_loop_ignores_different_arguments_and_two_repeats():
+    steps = [
+        tool_step(0, args={"q": "a"}),
+        tool_step(1, args={"q": "b"}),
+        tool_step(2, args={"q": "a"}),
+    ]
+    assert loop(context(steps)) == []
+
+
+def test_loop_flags_abab_cycle():
+    steps = [tool_step(i, name="read" if i % 2 else "write", args={"i": i % 2}) for i in range(4)]
+    (flag,) = loop(context(steps))
+    assert "alternating" in flag.message
+    assert len(flag.step_ids) == 4
+
+
+def test_loop_ignores_abc_sequence():
+    steps = [tool_step(i, name=n) for i, n in enumerate("abcabc")]
+    assert loop(context(steps)) == []
+
+
+def test_cost_spike_against_median_of_history():
+    ctx = context([], run=make_run(cost=1.0), history=history(costs=[0.1, 0.1, 0.2, 0.1, 0.1]))
+    (flag,) = cost_spike(ctx)
+    assert "median" in flag.message
+
+
+def test_cost_spike_needs_five_past_runs():
+    assert cost_spike(context([], run=make_run(cost=9.0), history=history(costs=[0.1] * 4))) == []
+
+
+def test_cost_spike_normal_run_is_fine():
+    ctx = context([], run=make_run(cost=0.25), history=history(costs=[0.1] * 5))
+    assert cost_spike(ctx) == []
+
+
+def test_cost_cap_flags_without_history():
+    (flag,) = cost_spike(context([], run=make_run(cost=2.0), cost_cap=1.0))
+    assert "cap" in flag.message
+
+
+def test_retry_storm_on_consecutive_errors():
+    steps = [tool_step(i, args={"i": i}, error="boom") for i in range(3)]
+    (flag,) = retry_storm(context(steps))
+    assert "3 tool errors in a row" in flag.message
+
+
+def test_retry_storm_on_same_failing_call_not_consecutive():
+    steps = [
+        tool_step(0, error="boom"),
+        tool_step(1, name="other", args={"x": 1}),
+        tool_step(2, error="boom"),
+        tool_step(3, name="other", args={"x": 2}),
+        tool_step(4, error="boom"),
+    ]
+    (flag,) = retry_storm(context(steps))
+    assert "failed 3 times" in flag.message
+
+
+def test_retry_storm_ignores_isolated_errors():
+    steps = [
+        tool_step(0, error="x"),
+        tool_step(1, args={"i": 1}),
+        tool_step(2, args={"i": 2}, error="y"),
+    ]
+    assert retry_storm(context(steps)) == []
+
+
+def test_no_exit_on_step_limit_and_error():
+    steps = [llm_step(0)]
+    (limit,) = no_exit(context(steps, run=make_run(status="step_limit")))
+    assert "step limit" in limit.message
+    (failed,) = no_exit(context(steps, run=make_run(status="error", metadata={"error": "Boom: x"})))
+    assert "Boom: x" in failed.message
+
+
+def test_no_exit_when_last_step_is_not_an_answer():
+    (flag,) = no_exit(context([llm_step(0, answer=True), tool_step(1)]))
+    assert "without a final answer" in flag.message
+
+
+def test_no_exit_quiet_when_run_ends_with_answer():
+    assert no_exit(context([llm_step(0), tool_step(1), llm_step(2, answer=True)])) == []
+
+
+def test_slow_step_flags_outlier():
+    ctx = context([tool_step(0, duration_ms=1000)], history=history(costs=[0] * 5, durations=[100]))
+    (flag,) = slow_step(ctx)
+    assert flag.step_ids == [100]
+
+
+def test_slow_step_needs_history_and_real_slowness():
+    slow = [tool_step(0, duration_ms=1000)]
+    assert slow_step(context(slow, history=history(costs=[0] * 4, durations=[100]))) == []
+    fine = [tool_step(0, duration_ms=300)]
+    assert slow_step(context(fine, history=history(costs=[0] * 5, durations=[100]))) == []
+
+
+def test_context_bloat_when_prompt_keeps_growing():
+    steps = [llm_step(i, tokens_in=t) for i, t in enumerate([100, 200, 400, 1500])]
+    (flag,) = context_bloat(context(steps))
+    assert "100 to 1500" in flag.message
+
+
+def test_context_bloat_requires_growth_every_call_and_4x():
+    not_monotonic = [llm_step(i, tokens_in=t) for i, t in enumerate([100, 600, 500, 800])]
+    assert context_bloat(context(not_monotonic)) == []
+    modest = [llm_step(i, tokens_in=t) for i, t in enumerate([1000, 1500, 2000, 3000])]
+    assert context_bloat(context(modest)) == []
+    small = [llm_step(i, tokens_in=t) for i, t in enumerate([10, 20, 30, 90])]
+    assert context_bloat(context(small)) == []
+
+
+def test_failing_call_repeated_is_a_retry_storm_not_a_loop():
+    steps = [tool_step(i, error="FileNotFoundError") for i in range(4)]
+    assert loop(context(steps)) == []
+    (flag,) = retry_storm(context(steps))
+    assert "4 tool errors in a row" in flag.message
+
+
+def test_loop_still_flags_repeats_that_sometimes_succeed():
+    steps = [tool_step(0, error="timeout"), tool_step(1), tool_step(2)]
+    (flag,) = loop(context(steps))
+    assert flag.detector == "loop"

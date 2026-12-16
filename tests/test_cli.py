@@ -1,0 +1,43 @@
+from pathlib import Path
+
+from typer.testing import CliRunner
+
+import flightrec
+from flightrec.cli import app
+
+runner = CliRunner()
+
+
+def test_runs_show_flags_and_export(store, config):
+    @flightrec.tool
+    def ping() -> str:
+        return "pong"
+
+    with flightrec.run("seeded task", agent="cli-agent", config=config) as run:
+        for _ in range(3):
+            ping()
+        run.set_status("step_limit")
+    db = ["--db", str(config.db_path)]
+
+    runs = runner.invoke(app, ["runs", *db, "--flagged"])
+    assert runs.exit_code == 0 and "cli-agent" in runs.output and "loop" in runs.output
+    show = runner.invoke(app, ["show", "1", *db])
+    assert "ping" in show.output and "no_exit" in show.output
+    assert "retry_storm" not in runner.invoke(app, ["flags", *db]).output
+    assert "execute_tool ping" in runner.invoke(app, ["export", "1", *db]).output
+    assert runner.invoke(app, ["show", "42", *db]).exit_code == 1
+
+
+def test_replay_command_shows_diff(store, config, monkeypatch):
+    monkeypatch.setenv("FLIGHTREC_FAKE", "loop")
+    monkeypatch.setenv("FLIGHTREC_DB", str(config.db_path))
+    import research_agent
+
+    research_agent.research_agent("Q?")
+    prompt = Path(__file__).parent.parent / "examples" / "fixed_prompt.txt"
+    result = runner.invoke(
+        app,
+        ["replay", "1", "--entry", "research_agent", "--system-prompt-file", str(prompt)],
+    )
+    assert result.exit_code == 0, result.output
+    assert "flags fixed: " in result.output and "loop" in result.output

@@ -1,0 +1,157 @@
+# Agent Flight Recorder
+
+A black box for AI agents. It records every model call and tool call of an agent run into a local
+SQLite file, flags trouble automatically (loops, cost spikes, retry storms, runs that never finish),
+and replays a failed run against a changed prompt or model so you can check that a fix works.
+
+## Why
+
+Agents fail in boring, repeatable ways: they call the same tool forever, retry a broken call, or
+quietly burn tokens until a step limit stops them. Tracing tools show you the trace if you go and
+look. This project looks for you, and then lets you re-run the failure cheaply: tool results are
+answered from the recording, so a replay needs no live tools and only pays for the model.
+
+## Install
+
+```bash
+uv sync                       # Python 3.11+
+cp .env.example .env          # optional, see the variables inside
+```
+
+The viewer is already built into `src/flightrec/static`. To rebuild it after changing `viewer/`:
+
+```bash
+cd viewer && npm install && npm run build && cd ..
+cp -r viewer/dist/. src/flightrec/static/
+```
+
+## Quickstart: fake model (no network, no key)
+
+```bash
+export FLIGHTREC_DB=demo.db
+uv run python examples/research_agent.py --fake loop   # an agent that searches forever
+uv run flightrec runs                                   # run 1 has loop and no_exit flags
+uv run flightrec show 1                                 # steps, with flagged ones marked
+uv run flightrec serve                                  # viewer at http://localhost:8765
+```
+
+Replay the failed run with a prompt that tells the model not to repeat itself:
+
+```bash
+FLIGHTREC_FAKE=loop uv run flightrec replay 1 \
+  --entry examples/research_agent.py \
+  --system-prompt-file examples/fixed_prompt.txt
+```
+
+The output lists each step as same, changed, added or removed, then `flags fixed: loop, no_exit`.
+The scripted fake model behaves badly unless its system prompt contains "never repeat", which is how
+the demo shows a prompt fix. Other fake scenarios: `--fake ok`, `--fake bloat` (context growth) for the
+research agent, and `file_agent.py --fake ok|retry` (retry storm).
+
+## Quickstart: local model (Ollama)
+
+```bash
+ollama pull llama3.1
+ollama serve &                                   # serves http://localhost:11434/v1
+uv run --env-file .env python examples/research_agent.py
+```
+
+`.env` sets `OPENAI_BASE_URL`, `OPENAI_API_KEY` and `FLIGHTREC_MODEL`; any OpenAI-compatible server
+(LM Studio, vLLM, a hosted API) works the same way. Local models cost $0 because they are not in the
+price table. Note: the demo agents were tested against the scripted fake model only, not against a real
+Ollama server.
+
+## Using it in your own agent
+
+```python
+import flightrec
+from openai import OpenAI
+
+client = flightrec.instrument(OpenAI(base_url="http://localhost:11434/v1", api_key="ollama"))
+
+
+@flightrec.tool
+def search(query: str) -> str: ...
+
+
+@flightrec.entrypoint("my-agent")  # lets `flightrec replay` call the agent again
+def my_agent(task: str, *, model=None, system_prompt=None):
+    with flightrec.run(task, agent="my-agent") as run:
+        ...  # model calls and @tool calls are recorded
+        if out_of_steps:
+            run.set_status("step_limit")  # feeds the no_exit detector
+```
+
+- Not using the OpenAI client? Call `flightrec.record_llm(...)` and `flightrec.record_tool(...)` by hand.
+- Outside a `flightrec.run()` block everything passes through unrecorded.
+- Recording errors are logged and swallowed; they never reach the agent.
+- Secrets are redacted before storage: keys such as `api_key`, `Authorization`, `password`, and
+  values that look like API keys or bearer tokens.
+- For replay, an entrypoint is called as `fn(task, model=..., system_prompt=...)` where `task` is the
+  original run name, and it must open its own `flightrec.run()`. Replay answers tools that use
+  `@flightrec.tool`; tools recorded by hand with `record_tool` run live during a replay.
+- Threads: `asyncio` tasks see the current run, but a plain thread pool does not copy it. Submit
+  work with `ctx = contextvars.copy_context()` and `pool.submit(ctx.run, fn, *args)` so tool calls in
+  worker threads land in the right run.
+- `prices.json` is an example table (USD per million tokens). Check current prices for the models you
+  use and point `FLIGHTREC_PRICES` at your own copy.
+
+## Detectors
+
+| Flag | Fires when |
+| --- | --- |
+| `loop` | the same tool with the same arguments runs 3+ times, or two calls alternate A-B-A-B |
+| `cost_spike` | run cost is over 3x the median of that agent's last runs (needs 5 runs), or over `FLIGHTREC_COST_CAP` |
+| `retry_storm` | 3+ tool errors in a row, or the same failing call 3+ times |
+| `no_exit` | the run hit the step limit, raised, or did not end with a final answer |
+| `slow_step` | a step takes over 5x the agent's median for that tool or model (and over 100 ms) |
+| `context_bloat` | prompt tokens grow on every model call to over 4x the first call and over 1000 tokens |
+
+Each flag stores a severity, a message and the ids of the steps that triggered it. Detectors are pure
+functions over a list of steps (`src/flightrec/detectors/`), so adding one is a function and a test.
+
+## CLI
+
+```
+flightrec runs [--agent NAME] [--flagged]      list runs
+flightrec show RUN_ID                          steps, costs and flags of one run
+flightrec flags [--run RUN_ID]                 all flags
+flightrec replay RUN_ID --entry FILE_OR_MODULE [--model M] [--system-prompt-file P] [--live-tools]
+flightrec serve [--port 8765]                  web viewer + JSON API
+flightrec export RUN_ID [--otlp]               OpenTelemetry spans: JSON to stdout, or OTLP/HTTP
+```
+
+All commands take `--db PATH` (default `$FLIGHTREC_DB`, else `flightrec.db`). `--otlp` needs
+`pip install 'flightrec[otlp]'` and the standard `OTEL_EXPORTER_OTLP_*` variables. Spans use the
+`gen_ai.*` attributes (`gen_ai.operation.name`, `gen_ai.request.model`, `gen_ai.usage.input_tokens`,
+`gen_ai.tool.name`, and so on).
+
+Replay answers a tool call from the recording when the tool name, arguments and occurrence number
+match. If the changed agent makes a call the recording does not have, replay records a clear
+`CassetteMiss` error for that step, or runs the tool for real with `--live-tools`.
+
+Prices live in `src/flightrec/prices.json` (USD per million tokens); point `FLIGHTREC_PRICES` at your
+own file to change them.
+
+## Development
+
+```bash
+uv run pytest          # offline, uses the fake model
+uv run ruff check .
+cd viewer && npm run dev   # Vite dev server, proxies /api to a running `flightrec serve`
+```
+
+## How it compares
+
+Langfuse, Arize Phoenix and LangSmith are mature tracing platforms. If you need hosted storage,
+teams, auth, prompt management, datasets, evaluation suites or an SDK for every framework, use them;
+this project has none of that. What it does differently:
+
+- It runs detectors on every run and stores the flags with evidence. Others can alert on metrics you
+  configure; here the loop, retry and no-exit checks work out of the box.
+- It has deterministic replay with a step diff and a "flags fixed" summary. Phoenix and Langfuse let
+  you re-run a prompt in a playground; they do not replay a whole agent run with recorded tool results.
+- It is one `pip install`, one SQLite file and no server to operate.
+
+What it lacks: streaming and async clients (v1), multi-user access, a query language, sampling, and
+years of polish. It also exports OpenTelemetry spans, so you can send its runs to Phoenix or Langfuse.
