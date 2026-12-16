@@ -99,6 +99,26 @@ def flags(db: DbOption = None, run_id: Annotated[int | None, typer.Option("--run
 
 
 @app.command()
+def analyze(
+    run_ids: Annotated[
+        list[int] | None, typer.Argument(help="Runs to check; all if omitted.")
+    ] = None,
+    db: DbOption = None,
+) -> None:
+    """Run the detectors again on recorded runs, for example after adding a detector."""
+    from flightrec.detectors import analyze as run_detectors
+
+    store = _open(db)
+    config = Config.from_env()
+    ids = run_ids or [r.id for r in reversed(store.list_runs(limit=1_000_000)) if r.id]
+    for run_id in ids:
+        _need_run(store, run_id)
+        store.clear_flags(run_id)
+        names = sorted({f.detector for f in run_detectors(store, run_id, config.cost_cap)})
+        console.print(f"run {run_id}: {', '.join(names) or 'no flags'}")
+
+
+@app.command()
 def replay(
     run_id: int,
     entry: Annotated[

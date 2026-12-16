@@ -67,6 +67,8 @@ RESEARCH: dict[str, Policy] = {
         _call("read_page", url="https://example.com/long-3"),
         ANSWER,
     ),
+    # answers from memory without searching, as llama3.1 did on a real run
+    "skip": scripted(Reply(content="Observability means monitoring an agent's behaviour.")),
 }
 
 FILES: dict[str, Policy] = {
@@ -80,6 +82,13 @@ FILES: dict[str, Policy] = {
         _call("list_dir"),
         *[_call("read_file", path="report.csv")] * 4,
         Reply(content="Final answer: I could not read report.csv."),
+    ),
+    # writes the tool call as text instead of making it, as llama3.1 did on a real run
+    "text_call": scripted(
+        Reply(
+            content='The correct way to use it is: {"name": "write_file", "parameters":'
+            ' {"path": "summary.md", "content": "read_file(path=\'notes.txt\')"}}'
+        )
     ),
 }
 

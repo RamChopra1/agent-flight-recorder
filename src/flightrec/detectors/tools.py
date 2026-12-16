@@ -1,0 +1,63 @@
+"""Tool-use failures that end with a normal-looking answer, so no_exit cannot see them.
+
+Both were found on real runs with llama3.1 on Ollama: the model wrote a tool call as plain text
+instead of making it, and the model answered from memory without using any tool.
+"""
+
+from __future__ import annotations
+
+import re
+
+from flightrec.detectors.base import DetectionContext, detector, make_flag
+from flightrec.models import LLM, TOOL, Flag, Step
+
+
+def offered_tools(step: Step) -> list[str]:
+    """Names of the tools the request offered to the model."""
+    request = step.input if isinstance(step.input, dict) else {}
+    names = []
+    for spec in request.get("tools") or []:
+        name = (spec.get("function") or {}).get("name") if isinstance(spec, dict) else None
+        if name:
+            names.append(name)
+    return names
+
+
+def text_call(step: Step) -> str | None:
+    """The tool named in a call the model wrote as text instead of making it, if any."""
+    if step.type != LLM or step.message.get("tool_calls"):
+        return None
+    content = step.message.get("content")
+    if not isinstance(content, str):
+        return None
+    for name in offered_tools(step):
+        tool = re.escape(name)
+        # {"name": "write_file", "parameters": {...}}  or  write_file(path="a.md")
+        if re.search(rf'"name"\s*:\s*"{tool}"', content) or re.search(
+            rf'\b{tool}\s*\(\s*(\w+\s*=|["{{])', content
+        ):
+            return name
+    return None
+
+
+@detector
+def text_tool_call(ctx: DetectionContext) -> list[Flag]:
+    flags = []
+    for step in ctx.steps:
+        name = text_call(step)
+        if name:
+            message = f"model wrote a {name} call as text instead of calling the tool"
+            flags.append(make_flag(ctx, "text_tool_call", "high", message, [step]))
+    return flags
+
+
+@detector
+def no_tool_use(ctx: DetectionContext) -> list[Flag]:
+    llm_steps = [s for s in ctx.steps if s.type == LLM]
+    tools = sorted({name for s in llm_steps for name in offered_tools(s)})
+    if not tools or any(s.type == TOOL for s in ctx.steps):
+        return []
+    if any(text_call(s) for s in llm_steps):
+        return []  # text_tool_call already explains this run
+    message = f"model answered without calling any of its {len(tools)} tools ({', '.join(tools)})"
+    return [make_flag(ctx, "no_tool_use", "medium", message, llm_steps[-1:])]

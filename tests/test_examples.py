@@ -60,3 +60,15 @@ def test_file_agent_ok_scenario_has_no_flags(store: Store, monkeypatch):
     monkeypatch.setenv("FLIGHTREC_FAKE", "ok")
     file_agent("Summarise")
     assert store.get_flags() == []
+
+
+def test_skip_scenario_flags_no_tool_use(store: Store, monkeypatch):
+    monkeypatch.setenv("FLIGHTREC_FAKE", "skip")
+    research_agent.research_agent("Q?")
+    assert detectors(store, 1) == {"no_tool_use"}
+
+
+def test_text_call_scenario_flags_text_tool_call(store: Store, monkeypatch):
+    monkeypatch.setenv("FLIGHTREC_FAKE", "text_call")
+    file_agent("Summarise notes.txt")
+    assert detectors(store, 1) == {"text_tool_call"}

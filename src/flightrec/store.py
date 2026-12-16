@@ -190,6 +190,10 @@ class Store:
                 [(f.run_id, f.detector, f.severity, f.message, _dumps(f.step_ids)) for f in flags],
             )
 
+    def clear_flags(self, run_id: int) -> None:
+        with self._connect() as conn:
+            conn.execute("DELETE FROM flags WHERE run_id = ?", (run_id,))
+
     def get_run(self, run_id: int) -> Run | None:
         with self._connect() as conn:
             row = conn.execute("SELECT * FROM runs WHERE id = ?", (run_id,)).fetchone()

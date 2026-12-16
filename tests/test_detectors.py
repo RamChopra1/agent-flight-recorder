@@ -5,6 +5,8 @@ from flightrec.detectors.exit import no_exit
 from flightrec.detectors.loop import loop
 from flightrec.detectors.retry import retry_storm
 from flightrec.detectors.slow import slow_step
+from flightrec.detectors.tools import no_tool_use, text_tool_call
+from flightrec.models import Step
 
 
 def test_loop_flags_same_call_three_times():
@@ -138,3 +140,44 @@ def test_loop_still_flags_repeats_that_sometimes_succeed():
     steps = [tool_step(0, error="timeout"), tool_step(1), tool_step(2)]
     (flag,) = loop(context(steps))
     assert flag.detector == "loop"
+
+
+TOOLS = [{"type": "function", "function": {"name": n}} for n in ("read_file", "write_file")]
+
+
+def answer_step(idx: int, content: str) -> Step:
+    step = llm_step(idx, answer=True, input={"messages": [], "tools": TOOLS})
+    step.output = {"message": {"content": content}}
+    return step
+
+
+def test_text_tool_call_flags_json_call_written_as_text():
+    content = 'Use it like: {"name": "write_file", "parameters": {"path": "summary.md"}}'
+    (flag,) = text_tool_call(context([answer_step(0, content)]))
+    assert "write_file call as text" in flag.message
+
+
+def test_text_tool_call_flags_python_style_call():
+    (flag,) = text_tool_call(context([answer_step(0, "read_file(path='notes.txt')")]))
+    assert "read_file" in flag.message
+
+
+def test_text_tool_call_ignores_plain_mentions_and_unknown_tools():
+    steps = [
+        answer_step(0, "I used read_file to look at the notes, then wrote the summary."),
+        answer_step(1, '{"name": "delete_everything"}'),
+    ]
+    assert text_tool_call(context(steps)) == []
+
+
+def test_no_tool_use_flags_answer_without_any_tool_call():
+    (flag,) = no_tool_use(context([answer_step(0, "Observability means watching agents.")]))
+    assert "without calling any of its 2 tools" in flag.message
+
+
+def test_no_tool_use_quiet_when_tools_ran_or_none_offered_or_text_call_explains_it():
+    used = [llm_step(0, input={"tools": TOOLS}), tool_step(1), answer_step(2, "done")]
+    no_tools = [llm_step(0, answer=True)]
+    text = [answer_step(0, '{"name": "read_file", "arguments": {}}')]
+    for steps in (used, no_tools, text):
+        assert no_tool_use(context(steps)) == []

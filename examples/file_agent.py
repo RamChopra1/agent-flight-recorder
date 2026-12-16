@@ -1,6 +1,7 @@
 """File-ops agent demo. Run with the fake model:  python examples/file_agent.py --fake retry
 
-Fake scenarios: ok, retry (keeps reading a file that does not exist).
+Fake scenarios: ok, retry (keeps reading a file that does not exist),
+text_call (writes the tool call as text instead of making it).
 The files live in an in-memory workspace, so the demo never touches your disk.
 """
 

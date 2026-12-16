@@ -1,6 +1,7 @@
 """Research agent demo. Run with the fake model:  python examples/research_agent.py --fake loop
 
-Fake scenarios: ok, loop (searches forever), bloat (pulls in huge pages).
+Fake scenarios: ok, loop (searches forever), bloat (pulls in huge pages),
+skip (answers from memory without searching).
 Without --fake it talks to the OpenAI-compatible endpoint in OPENAI_BASE_URL.
 """
 

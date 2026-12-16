@@ -4,7 +4,15 @@ from __future__ import annotations
 
 import logging
 
-from flightrec.detectors import bloat, cost, exit, loop, retry, slow  # noqa: F401  (register)
+from flightrec.detectors import (  # noqa: F401  (register)
+    bloat,
+    cost,
+    exit,
+    loop,
+    retry,
+    slow,
+    tools,
+)
 from flightrec.detectors.base import REGISTRY, DetectionContext
 from flightrec.models import Flag
 from flightrec.store import Store

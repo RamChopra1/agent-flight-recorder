@@ -77,3 +77,14 @@ Checked: every module, the 3 "Done when" items, the viewer in headless Chrome, a
 Known limits kept for v1: each llm step stores the whole message list, so storage grows with the
 square of the run length; fine for the study's run sizes, worth changing (store only new messages)
 if runs get long.
+
+## First real runs (2026-12-16, ram's Mac, Ollama)
+
+- llama3.1 (8B), research agent: answered from memory, never called `search`; the answer was
+  generic. llama3.1, file agent: wrote `{"name": "write_file", "parameters": {...}}` as its reply
+  instead of calling the tool, so `summary.md` was never written. Both runs ended "ok" with no flags.
+- qwen2.5:7b, file agent: called `read_file` and `write_file` for real; the "summary" was a copy of
+  the notes, and it read the file a second time after writing.
+- What changed: two detectors, `text_tool_call` and `no_tool_use`, plus `flightrec analyze` to re-run
+  detectors on runs recorded before a detector existed. Fake scenarios `skip` and `text_call`
+  reproduce the two llama3.1 failures offline.

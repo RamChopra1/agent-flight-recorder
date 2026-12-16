@@ -106,6 +106,14 @@ def my_agent(task: str, *, model=None, system_prompt=None):
 | `no_exit` | the run hit the step limit, raised, or did not end with a final answer |
 | `slow_step` | a step takes over 5x the agent's median for that tool or model (and over 100 ms) |
 | `context_bloat` | prompt tokens grow on every model call to over 4x the first call and over 1000 tokens |
+| `text_tool_call` | the model wrote a tool call as text (`{"name": "write_file", ...}` or `read_file(path=...)`) instead of making it |
+| `no_tool_use` | tools were offered but the model answered without calling any of them |
+
+The last two came from real runs. On Ollama, llama3.1 answered the research task from memory without
+searching, and on the file task it wrote a `write_file` call as text, so the file was never written.
+Neither run looked broken to the first six detectors, because both ended with an answer.
+qwen2.5:7b did the same file task correctly (read, then write). Try them offline with
+`research_agent.py --fake skip` and `file_agent.py --fake text_call`.
 
 Each flag stores a severity, a message and the ids of the steps that triggered it. Detectors are pure
 functions over a list of steps (`src/flightrec/detectors/`), so adding one is a function and a test.
@@ -116,6 +124,7 @@ functions over a list of steps (`src/flightrec/detectors/`), so adding one is a 
 flightrec runs [--agent NAME] [--flagged]      list runs
 flightrec show RUN_ID                          steps, costs and flags of one run
 flightrec flags [--run RUN_ID]                 all flags
+flightrec analyze [RUN_ID ...]                 run the detectors again (all runs if none given)
 flightrec replay RUN_ID --entry FILE_OR_MODULE [--model M] [--system-prompt-file P] [--live-tools]
 flightrec serve [--port 8765]                  web viewer + JSON API
 flightrec export RUN_ID [--otlp]               OpenTelemetry spans: JSON to stdout, or OTLP/HTTP

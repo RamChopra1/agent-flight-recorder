@@ -41,3 +41,21 @@ def test_replay_command_shows_diff(store, config, monkeypatch):
     )
     assert result.exit_code == 0, result.output
     assert "flags fixed: " in result.output and "loop" in result.output
+
+
+def test_analyze_reruns_detectors_without_duplicating_flags(store, config):
+    db = config.db_path
+
+    @flightrec.tool
+    def search(q: str) -> str:
+        return q
+
+    with flightrec.run("t", agent="a", config=config):
+        for _ in range(3):
+            search("same")
+
+    result = runner.invoke(app, ["analyze", "--db", str(db)])
+    assert result.exit_code == 0, result.output
+    assert "run 1:" in result.output and "loop" in result.output
+    loops = [f for f in store.get_flags(1) if f.detector == "loop"]
+    assert len(loops) == 1
