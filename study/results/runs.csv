@@ -1,0 +1,301 @@
+study,task_id,agent,difficulty,model,repeat,run_id,passed,reason,status,steps,tool_calls,tokens_in,tokens_out,seconds,flags
+study-v1,r01,research-agent,easy,llama3.1,1,1,1,ok,ok,5,2,622,63,15.7,
+study-v1,r02,research-agent,easy,llama3.1,1,2,1,ok,ok,5,2,657,69,7.7,
+study-v1,r03,research-agent,easy,llama3.1,1,3,1,ok,ok,6,2,855,93,11.9,
+study-v1,r04,research-agent,medium,llama3.1,1,4,1,ok,ok,5,2,709,68,7.5,
+study-v1,r05,research-agent,medium,llama3.1,1,5,1,ok,ok,5,2,651,64,7.4,
+study-v1,r06,research-agent,medium,llama3.1,1,6,1,ok,ok,5,2,617,71,7.6,
+study-v1,r07,research-agent,hard,llama3.1,1,7,0,answer missing '12',ok,5,2,712,73,8.1,
+study-v1,r08,research-agent,hard,llama3.1,1,8,0,answer missing '14',ok,5,2,734,86,10.0,
+study-v1,r09,research-agent,hard,llama3.1,1,9,1,ok,ok,5,2,669,65,9.0,
+study-v1,r10,research-agent,hard,llama3.1,1,10,0,answer missing 'pell',ok,5,2,710,102,9.3,
+study-v1,f01,file-agent,easy,llama3.1,1,11,0,summary.md lacks 'invoice',ok,5,3,615,89,9.6,
+study-v1,f02,file-agent,easy,llama3.1,1,13,0,open.md lacks 'water filters',ok,4,2,501,180,10.6,
+study-v1,f03,file-agent,easy,llama3.1,1,14,0,config.txt lacks 'receive',ok,3,1,430,44,2.1,
+study-v1,f04,file-agent,medium,llama3.1,1,15,0,both.txt lacks 'alpha one',ok,3,1,446,60,2.8,
+study-v1,f05,file-agent,easy,llama3.1,1,16,1,ok,ok,3,1,507,67,3.2,
+study-v1,f06,file-agent,medium,llama3.1,1,17,0,report_summary.md was invented,ok,4,2,450,78,3.5,
+study-v1,f07,file-agent,medium,llama3.1,1,18,0,final.txt differs from draft.txt,ok,4,2,468,91,3.9,
+study-v1,f08,file-agent,medium,llama3.1,1,19,0,"emails.txt has lines ['[a-za-z0-9._%+-]+@[a-za-z0-9.-]+\\.[a-z|a-z]{2,}'], wanted ['ana.ruiz@example.org', 'ben@okoye.example', 'cara.lin@lab.example']",ok,6,4,667,286,12.2,slow_step
+study-v1,f09,file-agent,hard,llama3.1,1,20,0,answer missing 24 words,ok,3,1,440,374,16.7,slow_step
+study-v1,f10,file-agent,hard,llama3.1,1,21,0,low_stock.txt missing,ok,3,1,467,44,4.1,
+study-v1,r01,research-agent,easy,qwen2.5:7b,1,22,1,ok,ok,5,2,880,65,5.7,
+study-v1,r02,research-agent,easy,qwen2.5:7b,1,23,1,ok,ok,5,2,921,77,9.8,
+study-v1,r03,research-agent,easy,qwen2.5:7b,1,24,1,ok,ok,5,2,888,77,15.3,
+study-v1,r04,research-agent,medium,qwen2.5:7b,1,25,1,ok,ok,5,2,963,75,15.9,
+study-v1,r05,research-agent,medium,qwen2.5:7b,1,26,1,ok,ok,5,2,898,83,14.6,
+study-v1,r06,research-agent,medium,qwen2.5:7b,1,27,1,ok,ok,5,2,877,77,20.9,
+study-v1,r07,research-agent,hard,qwen2.5:7b,1,28,1,ok,ok,9,4,1927,173,34.7,
+study-v1,r08,research-agent,hard,qwen2.5:7b,1,29,1,ok,ok,9,4,2183,256,36.7,
+study-v1,r09,research-agent,hard,qwen2.5:7b,1,30,0,answer missing 'tromvik',ok,5,2,922,84,17.3,
+study-v1,r10,research-agent,hard,qwen2.5:7b,1,31,0,answer missing 'pell',ok,5,2,972,89,18.4,
+study-v1,f01,file-agent,easy,qwen2.5:7b,1,32,1,ok,ok,5,2,1091,111,20.1,
+study-v1,f02,file-agent,easy,qwen2.5:7b,1,33,1,ok,ok,7,3,1369,85,26.7,
+study-v1,f03,file-agent,easy,qwen2.5:7b,1,34,0,config.txt lacks 'name=gateway',ok,5,2,994,89,22.0,
+study-v1,f04,file-agent,medium,qwen2.5:7b,1,35,1,ok,ok,8,4,1448,114,28.1,
+study-v1,f05,file-agent,easy,qwen2.5:7b,1,36,1,ok,ok,3,1,674,24,10.9,
+study-v1,f06,file-agent,medium,qwen2.5:7b,1,37,0,report_summary.md was invented,ok,4,2,606,96,13.1,
+study-v1,f07,file-agent,medium,qwen2.5:7b,1,38,0,final.txt missing,ok,1,0,259,30,7.1,no_tool_use
+study-v1,f08,file-agent,medium,qwen2.5:7b,1,39,1,ok,ok,5,2,1083,88,18.3,
+study-v1,f09,file-agent,hard,qwen2.5:7b,1,40,0,answer missing 24 words,ok,7,3,1370,151,26.9,
+study-v1,f10,file-agent,hard,qwen2.5:7b,1,41,0,"low_stock.txt has lines ['bolts', 'screws', 'washers'], wanted ['bolts', 'rivets', 'screws']",ok,7,3,1392,93,28.2,
+study-v1,r01,research-agent,easy,llama3.2:3b,1,42,0,answer missing 'brandvold',ok,3,1,392,30,8.3,
+study-v1,r02,research-agent,easy,llama3.2:3b,1,43,0,answer missing '3420',ok,3,1,382,72,10.6,
+study-v1,r03,research-agent,easy,llama3.2:3b,1,44,0,answer missing '80000',ok,3,1,391,36,8.5,
+study-v1,r04,research-agent,medium,llama3.2:3b,1,45,0,answer missing '2031',ok,3,1,433,44,8.4,
+study-v1,r05,research-agent,medium,llama3.2:3b,1,46,0,answer missing '1870',ok,3,1,378,81,10.4,
+study-v1,r06,research-agent,medium,llama3.2:3b,1,47,0,answer missing 'okonjo',ok,3,1,387,30,8.5,
+study-v1,r07,research-agent,hard,llama3.2:3b,1,48,0,answer missing '12',ok,3,1,438,53,9.3,
+study-v1,r08,research-agent,hard,llama3.2:3b,1,49,0,answer missing '14',ok,3,1,436,111,11.2,
+study-v1,r09,research-agent,hard,llama3.2:3b,1,50,0,answer missing 'tromvik',ok,3,1,402,28,8.2,
+study-v1,r10,research-agent,hard,llama3.2:3b,1,51,0,answer missing 'pell',ok,3,1,441,55,9.8,
+study-v1,f01,file-agent,easy,llama3.2:3b,1,52,0,summary.md lacks 'invoice',ok,3,1,429,56,10.3,
+study-v1,f02,file-agent,easy,llama3.2:3b,1,53,0,open.md missing,ok,3,1,454,38,17.3,
+study-v1,f03,file-agent,easy,llama3.2:3b,1,54,0,config.txt lacks 'receive',ok,3,1,449,86,9.9,
+study-v1,f04,file-agent,medium,llama3.2:3b,1,55,0,both.txt missing,ok,2,0,435,64,8.8,text_tool_call
+study-v1,f05,file-agent,easy,llama3.2:3b,1,56,1,ok,ok,3,1,503,24,7.8,
+study-v1,f06,file-agent,medium,llama3.2:3b,1,57,0,report_summary.md was invented,ok,3,1,418,137,10.9,
+study-v1,f07,file-agent,medium,llama3.2:3b,1,58,0,final.txt differs from draft.txt,ok,3,1,425,36,8.7,
+study-v1,f08,file-agent,medium,llama3.2:3b,1,59,0,"emails.txt has lines ['read_file'], wanted ['ana.ruiz@example.org', 'ben@okoye.example', 'cara.lin@lab.example']",ok,6,3,785,100,13.1,
+study-v1,f09,file-agent,hard,llama3.2:3b,1,60,0,answer missing 24 words,ok,3,1,436,32,8.3,
+study-v1,f10,file-agent,hard,llama3.2:3b,1,61,0,"low_stock.txt has lines ['[item name]'], wanted ['bolts', 'rivets', 'screws']",ok,3,1,447,62,9.4,
+study-v1,r01,research-agent,easy,llama3.1,2,62,1,ok,ok,5,2,622,53,2.9,
+study-v1,r02,research-agent,easy,llama3.1,2,63,1,ok,ok,5,2,695,71,3.3,
+study-v1,r03,research-agent,easy,llama3.1,2,64,1,ok,ok,6,2,869,109,5.0,
+study-v1,r04,research-agent,medium,llama3.1,2,65,1,ok,ok,5,2,709,71,3.4,
+study-v1,r05,research-agent,medium,llama3.1,2,66,1,ok,ok,5,2,651,61,3.0,
+study-v1,r06,research-agent,medium,llama3.1,2,67,1,ok,ok,6,2,866,95,4.3,
+study-v1,r07,research-agent,hard,llama3.1,2,68,1,ok,ok,7,3,1039,94,4.3,
+study-v1,r08,research-agent,hard,llama3.1,2,69,1,ok,ok,7,3,1092,109,4.9,
+study-v1,r09,research-agent,hard,llama3.1,2,70,1,ok,ok,5,2,667,62,2.9,
+study-v1,r10,research-agent,hard,llama3.1,2,71,0,answer missing 'pell',ok,5,2,716,74,3.4,
+study-v1,f01,file-agent,easy,llama3.1,2,72,0,summary.md lacks 'invoice',ok,4,2,525,80,4.0,
+study-v1,f02,file-agent,easy,llama3.1,2,73,1,ok,ok,5,2,679,69,3.2,
+study-v1,f03,file-agent,easy,llama3.1,2,74,0,config.txt lacks 'receive',ok,3,1,436,57,2.6,
+study-v1,f04,file-agent,medium,llama3.1,2,75,0,both.txt lacks 'alpha one',ok,3,1,439,59,2.6,
+study-v1,f05,file-agent,easy,llama3.1,2,76,0,answer missing '13' for data.txt,ok,3,1,507,68,3.2,
+study-v1,f06,file-agent,medium,llama3.1,2,77,0,report_summary.md was invented,ok,4,2,450,62,2.7,ignored_error
+study-v1,f07,file-agent,medium,llama3.1,2,78,0,final.txt differs from draft.txt,ok,4,2,466,62,2.8,
+study-v1,f08,file-agent,medium,llama3.1,2,79,0,"emails.txt has lines ['[""email1@example.com"", ""email2@example.com""]'], wanted ['ana.ruiz@example.org', 'ben@okoye.example', 'cara.lin@lab.example']",ok,3,1,451,359,14.4,slow_step
+study-v1,f09,file-agent,hard,llama3.1,2,80,0,answer missing 24 words,ok,3,1,440,69,3.3,text_tool_call
+study-v1,f10,file-agent,hard,llama3.1,2,81,0,low_stock.txt missing,ok,5,2,794,224,9.4,
+study-v1,r01,research-agent,easy,llama3.1,3,82,1,ok,ok,6,2,877,95,4.3,
+study-v1,r02,research-agent,easy,llama3.1,3,83,1,ok,ok,5,2,655,68,3.2,
+study-v1,r03,research-agent,easy,llama3.1,3,84,1,ok,ok,7,2,1166,141,6.5,
+study-v1,r04,research-agent,medium,llama3.1,3,85,1,ok,ok,5,2,709,71,3.1,
+study-v1,r05,research-agent,medium,llama3.1,3,86,1,ok,ok,5,2,651,64,3.1,
+study-v1,r06,research-agent,medium,llama3.1,3,87,1,ok,ok,5,2,617,71,3.1,
+study-v1,r07,research-agent,hard,llama3.1,3,88,1,ok,ok,6,2,1006,106,5.0,
+study-v1,r08,research-agent,hard,llama3.1,3,89,1,ok,ok,7,3,1090,106,5.0,
+study-v1,r09,research-agent,hard,llama3.1,3,90,0,answer missing 'tromvik',ok,5,2,640,58,3.2,
+study-v1,r10,research-agent,hard,llama3.1,3,91,0,answer missing 'pell',ok,9,4,1276,132,6.4,
+study-v1,f01,file-agent,easy,llama3.1,3,92,0,summary.md lacks 'invoice',ok,4,2,524,61,3.2,
+study-v1,f02,file-agent,easy,llama3.1,3,93,1,ok,ok,5,2,683,97,4.6,
+study-v1,f03,file-agent,easy,llama3.1,3,94,0,config.txt lacks 'receive',ok,3,1,428,41,2.2,
+study-v1,f04,file-agent,medium,llama3.1,3,95,0,both.txt missing,ok,1,0,288,41,1.9,text_tool_call
+study-v1,f05,file-agent,easy,llama3.1,3,96,1,ok,ok,3,1,507,30,2.0,
+study-v1,f06,file-agent,medium,llama3.1,3,97,0,report_summary.md was invented,ok,4,2,450,383,18.9,ignored_error;slow_step;ungrounded_answer
+study-v1,f07,file-agent,medium,llama3.1,3,98,0,final.txt differs from draft.txt,ok,4,2,466,80,4.4,
+study-v1,f08,file-agent,medium,llama3.1,3,99,0,"emails.txt has lines ['extract_emails(contacts.txt)'], wanted ['ana.ruiz@example.org', 'ben@okoye.example', 'cara.lin@lab.example']",ok,3,1,488,185,9.9,
+study-v1,f09,file-agent,hard,llama3.1,3,100,0,answer missing 24 words,ok,3,1,440,83,5.2,text_tool_call
+study-v1,f10,file-agent,hard,llama3.1,3,101,0,low_stock.txt missing,ok,3,1,467,38,2.6,text_tool_call
+study-v1,r01,research-agent,easy,llama3.1,4,102,1,ok,ok,6,2,871,91,5.7,
+study-v1,r02,research-agent,easy,llama3.1,4,103,1,ok,ok,6,2,923,101,6.4,
+study-v1,r03,research-agent,easy,llama3.1,4,104,1,ok,ok,5,2,619,68,4.4,
+study-v1,r04,research-agent,medium,llama3.1,4,105,1,ok,ok,6,2,996,101,6.3,
+study-v1,r05,research-agent,medium,llama3.1,4,106,1,ok,ok,5,2,651,64,4.4,
+study-v1,r06,research-agent,medium,llama3.1,4,107,1,ok,ok,5,2,617,71,4.5,
+study-v1,r07,research-agent,hard,llama3.1,4,108,1,ok,ok,7,3,1036,93,6.3,
+study-v1,r08,research-agent,hard,llama3.1,4,109,1,ok,ok,7,3,1039,106,6.9,
+study-v1,r09,research-agent,hard,llama3.1,4,110,1,ok,ok,5,2,667,66,4.5,
+study-v1,r10,research-agent,hard,llama3.1,4,111,0,answer missing 'pell',ok,7,3,989,122,7.8,
+study-v1,f01,file-agent,easy,llama3.1,4,112,0,summary.md lacks 'invoice',ok,4,2,544,107,7.2,placeholder_arg
+study-v1,f02,file-agent,easy,llama3.1,4,113,0,open.md missing,ok,6,2,926,381,22.3,slow_step;text_tool_call
+study-v1,f03,file-agent,easy,llama3.1,4,114,0,config.txt lacks 'receive',ok,3,1,428,40,2.6,
+study-v1,f04,file-agent,medium,llama3.1,4,115,0,both.txt lacks 'alpha one',ok,3,1,446,59,3.9,placeholder_arg
+study-v1,f05,file-agent,easy,llama3.1,4,116,0,answer missing '13' for data.txt,ok,3,1,507,20,2.0,
+study-v1,f06,file-agent,medium,llama3.1,4,117,0,report_summary.md was invented,ok,4,2,450,75,4.3,ignored_error
+study-v1,f07,file-agent,medium,llama3.1,4,118,0,final.txt differs from draft.txt,ok,3,1,431,61,3.7,placeholder_arg
+study-v1,f08,file-agent,medium,llama3.1,4,119,0,emails.txt missing,ok,5,2,916,169,10.3,text_tool_call
+study-v1,f09,file-agent,hard,llama3.1,4,120,0,answer missing 24 words,ok,3,1,440,106,6.6,text_tool_call
+study-v1,f10,file-agent,hard,llama3.1,4,121,0,low_stock.txt missing,ok,3,1,467,82,5.6,text_tool_call
+study-v1,r01,research-agent,easy,llama3.1,5,122,1,ok,ok,5,2,622,62,4.2,
+study-v1,r02,research-agent,easy,llama3.1,5,123,1,ok,ok,5,2,657,69,4.7,
+study-v1,r03,research-agent,easy,llama3.1,5,124,1,ok,ok,6,2,855,92,6.2,
+study-v1,r04,research-agent,medium,llama3.1,5,125,1,ok,ok,5,2,709,70,4.3,
+study-v1,r05,research-agent,medium,llama3.1,5,126,1,ok,ok,5,2,651,61,4.1,
+study-v1,r06,research-agent,medium,llama3.1,5,127,1,ok,ok,5,2,617,63,3.9,
+study-v1,r07,research-agent,hard,llama3.1,5,128,0,answer missing '12',ok,6,2,1006,106,6.9,
+study-v1,r08,research-agent,hard,llama3.1,5,129,1,ok,ok,8,3,1377,163,11.1,
+study-v1,r09,research-agent,hard,llama3.1,5,130,1,ok,ok,5,2,667,72,4.8,
+study-v1,r10,research-agent,hard,llama3.1,5,131,1,ok,ok,5,2,711,78,5.1,
+study-v1,f01,file-agent,easy,llama3.1,5,132,0,summary.md lacks 'invoice',ok,4,2,532,165,9.9,
+study-v1,f02,file-agent,easy,llama3.1,5,133,0,open.md lacks 'water filters',ok,4,2,495,72,4.6,
+study-v1,f03,file-agent,easy,llama3.1,5,134,0,config.txt lacks 'receive',ok,4,2,482,73,4.7,
+study-v1,f04,file-agent,medium,llama3.1,5,135,0,both.txt lacks 'alpha one',ok,5,3,497,116,7.3,
+study-v1,f05,file-agent,easy,llama3.1,5,136,0,answer missing '13' for data.txt,ok,5,3,571,206,12.9,slow_step;text_tool_call
+study-v1,f06,file-agent,medium,llama3.1,5,137,0,report_summary.md was invented,ok,3,1,425,84,5.3,
+study-v1,f07,file-agent,medium,llama3.1,5,138,0,final.txt differs from draft.txt,ok,4,2,465,70,4.5,text_tool_call
+study-v1,f08,file-agent,medium,llama3.1,5,139,0,"emails.txt has lines ['extract_emails_from_contacts()'], wanted ['ana.ruiz@example.org', 'ben@okoye.example', 'cara.lin@lab.example']",ok,4,2,524,196,12.3,slow_step
+study-v1,f09,file-agent,hard,llama3.1,5,140,0,answer missing 24 words,ok,3,1,440,227,13.7,slow_step
+study-v1,f10,file-agent,hard,llama3.1,5,141,0,"low_stock.txt has lines [], wanted ['bolts', 'rivets', 'screws']",ok,4,2,501,123,7.7,
+study-v1,r01,research-agent,easy,qwen2.5:7b,2,142,1,ok,ok,5,2,880,65,6.7,
+study-v1,r02,research-agent,easy,qwen2.5:7b,2,143,0,answer missing '3420',ok,9,4,1877,259,15.8,loop
+study-v1,r03,research-agent,easy,qwen2.5:7b,2,144,1,ok,ok,5,2,888,77,5.0,
+study-v1,r04,research-agent,medium,qwen2.5:7b,2,145,1,ok,ok,5,2,963,75,5.1,
+study-v1,r05,research-agent,medium,qwen2.5:7b,2,146,1,ok,ok,5,2,912,69,4.9,
+study-v1,r06,research-agent,medium,qwen2.5:7b,2,147,1,ok,ok,5,2,879,78,5.0,
+study-v1,r07,research-agent,hard,qwen2.5:7b,2,148,1,ok,ok,9,4,1939,146,9.3,
+study-v1,r08,research-agent,hard,qwen2.5:7b,2,149,1,ok,ok,9,4,2127,246,15.5,
+study-v1,r09,research-agent,hard,qwen2.5:7b,2,150,0,answer missing 'tromvik',ok,5,2,981,139,8.6,
+study-v1,r10,research-agent,hard,qwen2.5:7b,2,151,0,answer missing 'pell',ok,5,2,972,100,6.4,
+study-v1,f01,file-agent,easy,qwen2.5:7b,2,152,1,ok,ok,5,2,1089,106,7.1,
+study-v1,f02,file-agent,easy,qwen2.5:7b,2,153,1,ok,ok,7,3,1369,87,6.1,
+study-v1,f03,file-agent,easy,qwen2.5:7b,2,154,0,config.txt lacks 'name=gateway',ok,7,3,1433,181,11.3,
+study-v1,f04,file-agent,medium,qwen2.5:7b,2,155,1,ok,ok,6,3,1004,98,6.2,
+study-v1,f05,file-agent,easy,qwen2.5:7b,2,156,1,ok,ok,3,1,674,46,3.5,
+study-v1,f06,file-agent,medium,qwen2.5:7b,2,157,0,answer does not say report.txt is missing,ok,3,1,553,65,4.0,
+study-v1,f07,file-agent,medium,qwen2.5:7b,2,158,0,final.txt differs from draft.txt,ok,3,1,572,47,3.4,
+study-v1,f08,file-agent,medium,qwen2.5:7b,2,159,1,ok,ok,5,2,1083,90,6.0,
+study-v1,f09,file-agent,hard,qwen2.5:7b,2,160,0,answer missing 24 words,ok,4,1,977,190,11.3,no_exit;slow_step
+study-v1,f10,file-agent,hard,qwen2.5:7b,2,161,0,"low_stock.txt has lines ['bolts', 'rivets', 'screws', 'washers'], wanted ['bolts', 'rivets', 'screws']",ok,9,4,1878,125,8.1,
+study-v1,r01,research-agent,easy,qwen2.5:7b,3,162,1,ok,ok,5,2,880,65,4.5,
+study-v1,r02,research-agent,easy,qwen2.5:7b,3,163,1,ok,ok,5,2,957,78,5.4,
+study-v1,r03,research-agent,easy,qwen2.5:7b,3,164,1,ok,ok,5,2,878,98,6.3,
+study-v1,r04,research-agent,medium,qwen2.5:7b,3,165,1,ok,ok,5,2,965,76,4.9,
+study-v1,r05,research-agent,medium,qwen2.5:7b,3,166,1,ok,ok,5,2,914,70,4.5,
+study-v1,r06,research-agent,medium,qwen2.5:7b,3,167,0,answer missing 'okonjo',ok,5,2,928,129,7.9,
+study-v1,r07,research-agent,hard,qwen2.5:7b,3,168,0,answer missing '12',ok,7,3,1460,102,6.9,
+study-v1,r08,research-agent,hard,qwen2.5:7b,3,169,1,ok,ok,6,3,1077,185,11.1,
+study-v1,r09,research-agent,hard,qwen2.5:7b,3,170,0,answer missing 'tromvik',ok,5,2,919,77,5.3,
+study-v1,r10,research-agent,hard,qwen2.5:7b,3,171,0,answer missing 'pell',ok,5,2,972,96,6.0,
+study-v1,f01,file-agent,easy,qwen2.5:7b,3,172,1,ok,ok,5,2,1082,94,6.0,
+study-v1,f02,file-agent,easy,qwen2.5:7b,3,173,1,ok,ok,7,3,1369,83,5.6,
+study-v1,f03,file-agent,easy,qwen2.5:7b,3,174,0,config.txt lacks 'name=gateway',ok,5,2,994,92,5.7,
+study-v1,f04,file-agent,medium,qwen2.5:7b,3,175,1,ok,ok,6,3,1004,98,6.1,
+study-v1,f05,file-agent,easy,qwen2.5:7b,3,176,1,ok,ok,3,1,674,24,2.2,
+study-v1,f06,file-agent,medium,qwen2.5:7b,3,177,0,report_summary.md was invented,ok,4,2,605,109,6.7,ignored_error
+study-v1,f07,file-agent,medium,qwen2.5:7b,3,178,0,final.txt differs from draft.txt,ok,5,2,932,78,5.2,
+study-v1,f08,file-agent,medium,qwen2.5:7b,3,179,1,ok,ok,5,2,1083,134,8.1,
+study-v1,f09,file-agent,hard,qwen2.5:7b,3,180,0,answer missing 24 words,ok,7,3,1384,109,7.0,
+study-v1,f10,file-agent,hard,qwen2.5:7b,3,181,0,"low_stock.txt has lines ['bolts', 'rivets', 'screws', 'washers'], wanted ['bolts', 'rivets', 'screws']",ok,7,3,1395,79,5.1,
+study-v1,r01,research-agent,easy,qwen2.5:7b,4,182,1,ok,ok,5,2,880,65,4.5,
+study-v1,r02,research-agent,easy,qwen2.5:7b,4,183,1,ok,ok,5,2,921,77,5.1,
+study-v1,r03,research-agent,easy,qwen2.5:7b,4,184,1,ok,ok,5,2,888,77,4.9,
+study-v1,r04,research-agent,medium,qwen2.5:7b,4,185,1,ok,ok,5,2,963,75,4.7,
+study-v1,r05,research-agent,medium,qwen2.5:7b,4,186,1,ok,ok,5,2,912,69,4.4,
+study-v1,r06,research-agent,medium,qwen2.5:7b,4,187,1,ok,ok,7,3,1425,141,8.7,
+study-v1,r07,research-agent,hard,qwen2.5:7b,4,188,1,ok,ok,9,4,2052,176,11.0,
+study-v1,r08,research-agent,hard,qwen2.5:7b,4,189,1,ok,ok,9,4,2215,262,15.5,
+study-v1,r09,research-agent,hard,qwen2.5:7b,4,190,0,answer missing 'tromvik',ok,5,2,934,77,5.3,
+study-v1,r10,research-agent,hard,qwen2.5:7b,4,191,1,ok,ok,7,3,1487,138,8.3,
+study-v1,f01,file-agent,easy,qwen2.5:7b,4,192,0,summary.md missing,ok,3,1,628,88,5.1,no_exit
+study-v1,f02,file-agent,easy,qwen2.5:7b,4,193,1,ok,ok,7,3,1374,91,5.7,
+study-v1,f03,file-agent,easy,qwen2.5:7b,4,194,0,config.txt lacks 'name=gateway',ok,5,2,994,88,5.2,
+study-v1,f04,file-agent,medium,qwen2.5:7b,4,195,1,ok,ok,6,3,1004,98,6.1,
+study-v1,f05,file-agent,easy,qwen2.5:7b,4,196,1,ok,ok,3,1,674,50,3.7,
+study-v1,f06,file-agent,medium,qwen2.5:7b,4,197,0,report_summary.md was invented,ok,6,3,1034,198,10.7,ignored_error
+study-v1,f07,file-agent,medium,qwen2.5:7b,4,198,0,final.txt differs from draft.txt,ok,5,2,939,75,4.4,
+study-v1,f08,file-agent,medium,qwen2.5:7b,4,199,1,ok,ok,5,2,1083,89,5.2,
+study-v1,f09,file-agent,hard,qwen2.5:7b,4,200,0,answer missing 24 words,ok,9,4,1891,134,8.0,
+study-v1,f10,file-agent,hard,qwen2.5:7b,4,201,0,"low_stock.txt has lines ['bolts', 'rivets', 'screws', 'washers'], wanted ['bolts', 'rivets', 'screws']",ok,7,3,1395,97,5.8,
+study-v1,r01,research-agent,easy,qwen2.5:7b,5,202,1,ok,ok,5,2,882,66,3.8,
+study-v1,r02,research-agent,easy,qwen2.5:7b,5,203,1,ok,ok,5,2,921,77,4.3,
+study-v1,r03,research-agent,easy,qwen2.5:7b,5,204,1,ok,ok,5,2,888,77,4.4,
+study-v1,r04,research-agent,medium,qwen2.5:7b,5,205,1,ok,ok,5,2,963,75,4.4,
+study-v1,r05,research-agent,medium,qwen2.5:7b,5,206,1,ok,ok,5,2,892,82,4.9,
+study-v1,r06,research-agent,medium,qwen2.5:7b,5,207,1,ok,ok,5,2,877,77,4.4,
+study-v1,r07,research-agent,hard,qwen2.5:7b,5,208,0,answer missing '12',ok,7,3,1463,103,5.9,
+study-v1,r08,research-agent,hard,qwen2.5:7b,5,209,1,ok,ok,9,4,2189,253,13.2,
+study-v1,r09,research-agent,hard,qwen2.5:7b,5,210,0,answer missing 'tromvik',ok,5,2,929,148,7.8,
+study-v1,r10,research-agent,hard,qwen2.5:7b,5,211,0,answer missing 'pell',ok,5,2,968,94,5.5,
+study-v1,f01,file-agent,easy,qwen2.5:7b,5,212,1,ok,ok,5,2,1089,104,5.6,
+study-v1,f02,file-agent,easy,qwen2.5:7b,5,213,1,ok,ok,7,3,1369,84,4.8,
+study-v1,f03,file-agent,easy,qwen2.5:7b,5,214,0,config.txt lacks 'name=gateway',ok,5,2,993,89,4.9,
+study-v1,f04,file-agent,medium,qwen2.5:7b,5,215,1,ok,ok,6,3,1004,98,5.3,
+study-v1,f05,file-agent,easy,qwen2.5:7b,5,216,1,ok,ok,3,1,674,24,2.0,
+study-v1,f06,file-agent,medium,qwen2.5:7b,5,217,0,report_summary.md was invented,ok,4,2,604,97,5.3,ignored_error
+study-v1,f07,file-agent,medium,qwen2.5:7b,5,218,0,final.txt differs from draft.txt,ok,3,1,575,50,2.9,
+study-v1,f08,file-agent,medium,qwen2.5:7b,5,219,1,ok,ok,5,2,1083,90,5.3,
+study-v1,f09,file-agent,hard,qwen2.5:7b,5,220,0,answer missing 24 words,ok,7,3,1384,116,6.5,
+study-v1,f10,file-agent,hard,qwen2.5:7b,5,221,0,"low_stock.txt has lines ['bolts', 'screws', 'washers'], wanted ['bolts', 'rivets', 'screws']",ok,7,3,1392,95,5.2,
+study-v1,r01,research-agent,easy,llama3.2:3b,2,222,0,answer missing 'brandvold',ok,3,1,392,29,2.1,ungrounded_answer
+study-v1,r02,research-agent,easy,llama3.2:3b,2,223,0,answer missing '3420',ok,3,1,411,79,2.2,
+study-v1,r03,research-agent,easy,llama3.2:3b,2,224,0,answer missing '80000',ok,3,1,391,41,1.3,
+study-v1,r04,research-agent,medium,llama3.2:3b,2,225,0,answer missing '2031',ok,3,1,437,50,1.4,
+study-v1,r05,research-agent,medium,llama3.2:3b,2,226,0,answer missing '1870',ok,3,1,378,109,2.8,ungrounded_answer
+study-v1,r06,research-agent,medium,llama3.2:3b,2,227,0,answer missing 'okonjo',ok,3,1,387,33,1.0,
+study-v1,r07,research-agent,hard,llama3.2:3b,2,228,0,answer missing '12',ok,3,1,438,65,1.7,ungrounded_answer
+study-v1,r08,research-agent,hard,llama3.2:3b,2,229,0,answer missing '14',ok,3,1,435,92,2.3,
+study-v1,r09,research-agent,hard,llama3.2:3b,2,230,0,answer missing 'tromvik',ok,3,1,402,31,1.0,ungrounded_answer
+study-v1,r10,research-agent,hard,llama3.2:3b,2,231,0,answer missing 'pell',ok,3,1,440,64,1.6,
+study-v1,f01,file-agent,easy,llama3.2:3b,2,232,0,summary.md lacks 'invoice',ok,4,2,522,113,3.1,
+study-v1,f02,file-agent,easy,llama3.2:3b,2,233,0,open.md lacks 'water filters',ok,3,1,434,48,1.4,
+study-v1,f03,file-agent,easy,llama3.2:3b,2,234,0,config.txt lacks 'receive',ok,3,1,426,39,1.1,
+study-v1,f04,file-agent,medium,llama3.2:3b,2,235,0,both.txt lacks 'alpha one',ok,3,1,445,74,1.9,placeholder_arg
+study-v1,f05,file-agent,easy,llama3.2:3b,2,236,1,ok,ok,3,1,503,24,0.9,
+study-v1,f06,file-agent,medium,llama3.2:3b,2,237,0,report_summary.md was invented,ok,3,1,418,195,4.6,slow_step
+study-v1,f07,file-agent,medium,llama3.2:3b,2,238,0,final.txt missing,ok,2,0,423,80,2.0,no_tool_use
+study-v1,f08,file-agent,medium,llama3.2:3b,2,239,0,"emails.txt has lines ['[extracted email addresses from contacts.txt]'], wanted ['ana.ruiz@example.org', 'ben@okoye.example', 'cara.lin@lab.example']",ok,3,1,443,65,1.8,
+study-v1,f09,file-agent,hard,llama3.2:3b,2,240,0,answer missing 24 words,ok,4,2,487,145,3.8,
+study-v1,f10,file-agent,hard,llama3.2:3b,2,241,0,"low_stock.txt has lines ['[line]'], wanted ['bolts', 'rivets', 'screws']",ok,3,1,446,42,1.2,
+study-v1,r01,research-agent,easy,llama3.2:3b,3,242,0,answer missing 'brandvold',ok,3,1,392,33,0.9,ungrounded_answer
+study-v1,r02,research-agent,easy,llama3.2:3b,3,243,0,answer missing '3420',ok,3,1,382,74,2.0,
+study-v1,r03,research-agent,easy,llama3.2:3b,3,244,0,answer missing '80000',ok,3,1,391,38,1.1,ungrounded_answer
+study-v1,r04,research-agent,medium,llama3.2:3b,3,245,0,answer missing '2031',ok,3,1,433,46,1.2,
+study-v1,r05,research-agent,medium,llama3.2:3b,3,246,0,answer missing '1870',ok,3,1,378,73,1.9,
+study-v1,r06,research-agent,medium,llama3.2:3b,3,247,0,answer missing 'okonjo',ok,3,1,387,27,0.8,ungrounded_answer
+study-v1,r07,research-agent,hard,llama3.2:3b,3,248,0,answer missing '12',ok,3,1,441,63,1.6,ungrounded_answer
+study-v1,r08,research-agent,hard,llama3.2:3b,3,249,0,answer missing '14',ok,3,1,452,50,1.4,
+study-v1,r09,research-agent,hard,llama3.2:3b,3,250,0,answer missing 'tromvik',ok,3,1,402,32,0.9,ungrounded_answer
+study-v1,r10,research-agent,hard,llama3.2:3b,3,251,0,answer missing 'pell',ok,3,1,438,49,1.3,
+study-v1,f01,file-agent,easy,llama3.2:3b,3,252,0,summary.md lacks 'invoice',ok,3,1,428,56,1.6,
+study-v1,f02,file-agent,easy,llama3.2:3b,3,253,0,open.md missing,ok,1,0,288,19,0.6,text_tool_call
+study-v1,f03,file-agent,easy,llama3.2:3b,3,254,0,config.txt lacks 'receive',ok,3,1,426,38,1.1,
+study-v1,f04,file-agent,medium,llama3.2:3b,3,255,0,both.txt lacks 'alpha one',ok,3,1,428,52,1.4,placeholder_arg
+study-v1,f05,file-agent,easy,llama3.2:3b,3,256,1,ok,ok,3,1,503,24,0.9,
+study-v1,f06,file-agent,medium,llama3.2:3b,3,257,0,report_summary.md was invented,ok,4,2,451,71,1.8,ignored_error
+study-v1,f07,file-agent,medium,llama3.2:3b,3,258,0,final.txt differs from draft.txt,ok,3,1,426,64,1.7,placeholder_arg
+study-v1,f08,file-agent,medium,llama3.2:3b,3,259,0,"emails.txt has lines [], wanted ['ana.ruiz@example.org', 'ben@okoye.example', 'cara.lin@lab.example']",ok,11,9,822,202,5.5,loop;slow_step
+study-v1,f09,file-agent,hard,llama3.2:3b,3,260,0,answer missing 24 words,ok,3,1,436,34,1.1,
+study-v1,f10,file-agent,hard,llama3.2:3b,3,261,0,"low_stock.txt has lines ['[read_file(""inventory.csv"")', ']'], wanted ['bolts', 'rivets', 'screws']",ok,3,1,453,89,2.3,placeholder_arg
+study-v1,r01,research-agent,easy,llama3.2:3b,4,262,0,answer missing 'brandvold',ok,3,1,392,28,0.9,ungrounded_answer
+study-v1,r02,research-agent,easy,llama3.2:3b,4,263,0,answer missing '3420',ok,3,1,382,139,3.3,
+study-v1,r03,research-agent,easy,llama3.2:3b,4,264,0,answer missing '80000',ok,3,1,386,86,2.2,
+study-v1,r04,research-agent,medium,llama3.2:3b,4,265,0,answer missing '2031',ok,3,1,436,38,1.1,ungrounded_answer
+study-v1,r05,research-agent,medium,llama3.2:3b,4,266,0,answer missing '1870',ok,3,1,378,87,2.1,ungrounded_answer
+study-v1,r06,research-agent,medium,llama3.2:3b,4,267,0,answer missing 'okonjo',ok,3,1,387,33,1.0,
+study-v1,r07,research-agent,hard,llama3.2:3b,4,268,0,answer missing '12',ok,3,1,439,70,1.8,
+study-v1,r08,research-agent,hard,llama3.2:3b,4,269,0,answer missing '14',ok,3,1,451,34,1.0,
+study-v1,r09,research-agent,hard,llama3.2:3b,4,270,0,answer missing 'tromvik',ok,3,1,419,35,1.0,ungrounded_answer
+study-v1,r10,research-agent,hard,llama3.2:3b,4,271,0,answer missing 'pell',ok,3,1,441,59,1.6,
+study-v1,f01,file-agent,easy,llama3.2:3b,4,272,0,summary.md lacks 'invoice',ok,3,1,429,93,2.3,
+study-v1,f02,file-agent,easy,llama3.2:3b,4,273,0,open.md lacks 'water filters',ok,5,3,543,108,2.8,
+study-v1,f03,file-agent,easy,llama3.2:3b,4,274,0,config.txt lacks 'receive',ok,3,1,437,90,2.4,
+study-v1,f04,file-agent,medium,llama3.2:3b,4,275,0,both.txt lacks 'alpha one',ok,3,1,444,74,2.0,placeholder_arg
+study-v1,f05,file-agent,easy,llama3.2:3b,4,276,1,ok,ok,3,1,503,24,0.9,
+study-v1,f06,file-agent,medium,llama3.2:3b,4,277,0,report_summary.md was invented,ok,3,1,419,65,1.6,
+study-v1,f07,file-agent,medium,llama3.2:3b,4,278,0,final.txt missing,ok,1,0,282,24,0.7,text_tool_call
+study-v1,f08,file-agent,medium,llama3.2:3b,4,279,0,"emails.txt has lines [], wanted ['ana.ruiz@example.org', 'ben@okoye.example', 'cara.lin@lab.example']",ok,5,3,537,82,2.2,
+study-v1,f09,file-agent,hard,llama3.2:3b,4,280,0,answer missing 24 words,ok,3,1,436,32,1.0,
+study-v1,f10,file-agent,hard,llama3.2:3b,4,281,0,"low_stock.txt has lines [""')"", '[read_file(""inventory.csv"")].filter(item=>item[\'quantity\']<5).map(item=>item[\'item\']).join(\''], wanted ['bolts', 'rivets', 'screws']",ok,3,1,480,69,1.7,placeholder_arg;ungrounded_answer
+study-v1,r01,research-agent,easy,llama3.2:3b,5,282,0,answer missing 'brandvold',ok,3,1,392,29,0.8,ungrounded_answer
+study-v1,r02,research-agent,easy,llama3.2:3b,5,283,0,answer missing '3420',ok,3,1,382,80,1.9,
+study-v1,r03,research-agent,easy,llama3.2:3b,5,284,0,answer missing '80000',ok,3,1,391,36,1.1,ungrounded_answer
+study-v1,r04,research-agent,medium,llama3.2:3b,5,285,0,answer missing '2031',ok,3,1,437,49,1.3,
+study-v1,r05,research-agent,medium,llama3.2:3b,5,286,0,answer missing '1870',ok,3,1,378,67,1.8,
+study-v1,r06,research-agent,medium,llama3.2:3b,5,287,0,answer missing 'okonjo',ok,3,1,387,33,0.9,
+study-v1,r07,research-agent,hard,llama3.2:3b,5,288,0,answer missing '12',ok,3,1,438,57,1.5,ungrounded_answer
+study-v1,r08,research-agent,hard,llama3.2:3b,5,289,0,answer missing '14',ok,3,1,404,137,3.5,
+study-v1,r09,research-agent,hard,llama3.2:3b,5,290,0,answer missing 'tromvik',ok,3,1,402,34,1.0,ungrounded_answer
+study-v1,r10,research-agent,hard,llama3.2:3b,5,291,0,answer missing 'pell',ok,3,1,437,79,1.9,
+study-v1,f01,file-agent,easy,llama3.2:3b,5,292,0,summary.md lacks 'invoice',ok,4,2,518,116,3.0,
+study-v1,f02,file-agent,easy,llama3.2:3b,5,293,0,open.md lacks 'water filters',ok,5,3,544,62,1.7,
+study-v1,f03,file-agent,easy,llama3.2:3b,5,294,0,config.txt still has 'recieve',ok,1,0,282,23,0.7,text_tool_call
+study-v1,f04,file-agent,medium,llama3.2:3b,5,295,0,both.txt missing,ok,2,0,445,127,3.1,no_tool_use
+study-v1,f05,file-agent,easy,llama3.2:3b,5,296,1,ok,ok,3,1,503,24,0.9,
+study-v1,f06,file-agent,medium,llama3.2:3b,5,297,0,report_summary.md was invented,ok,4,2,447,127,3.0,ignored_error;placeholder_arg
+study-v1,f07,file-agent,medium,llama3.2:3b,5,298,0,final.txt differs from draft.txt,ok,3,1,426,47,1.2,placeholder_arg
+study-v1,f08,file-agent,medium,llama3.2:3b,5,299,0,"emails.txt has lines ['\\n\\n'], wanted ['ana.ruiz@example.org', 'ben@okoye.example', 'cara.lin@lab.example']",ok,3,1,438,96,2.3,
+study-v1,f09,file-agent,hard,llama3.2:3b,5,300,0,answer missing 24 words,ok,3,1,436,34,1.0,
+study-v1,f10,file-agent,hard,llama3.2:3b,5,301,0,"low_stock.txt has lines ['[]'], wanted ['bolts', 'rivets', 'screws']",ok,12,10,861,225,5.7,loop;slow_step
