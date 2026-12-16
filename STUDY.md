@@ -1,6 +1,6 @@
 # Study plan: what goes wrong in 300 agent runs
 
-Status: done (2026-12-16). 300 runs on ram's Mac; results in the README and study/results/.
+Status: done (2026-12-16). 300 runs on a MacBook; results in the README and study/results/.
 
 ## Question
 
@@ -65,7 +65,7 @@ run to `study/results/runs.csv`.
 6. Candidate new detector after the pilot: `ungrounded_answer`, for an answer that shares almost
    nothing with what the tools returned. Built only if the pilot shows the failure is common.
 
-## How it runs (ram, on the Mac)
+## How it runs (on a Mac)
 
 ```bash
 git pull
@@ -86,7 +86,7 @@ uv run python study/analyze.py
    benchmark that uses Ollama (such as the MCP memory server's): both would slow down and the
    timing numbers would be wrong. Results go to `study/results/` (`runs.csv`, `study.db`,
    `summary.md`, charts).
-3. **Hand check (about 30 minutes, ram):** look at 30 random runs in the viewer and agree or disagree
+3. **Hand check (about 30 minutes):** look at 30 random runs in the viewer and agree or disagree
    with the automatic pass/fail. This tells us how far to trust the checks.
 4. **Write-up:** results section in the README, charts, and a LinkedIn post.
 

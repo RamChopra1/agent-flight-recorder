@@ -81,7 +81,7 @@ replay: entrypoint(new prompt/model) + ToolCassette(recorded results) ──> ne
 Package layout
 ```
 agent-flight-recorder/
-  pyproject.toml  README.md  PLAN.md  NOTES.md  LICENSE  .env.example
+  pyproject.toml  README.md  STUDY.md  LICENSE  .env.example  docs/design.md
   src/flightrec/
     __init__.py        public API: instrument, run, tool, entrypoint
     recorder.py        Run context (contextvars), step capture, redaction
@@ -118,7 +118,7 @@ Key choices
 2. Detectors + CLI.
 3. API + viewer.
 4. Replay + diff.
-5. Study (ram, on the Mac): run 3 open-source agents ~300 times with a local model, publish
+5. Study (on a Mac): run 3 open-source agents ~300 times with a local model, publish
    "what went wrong in 300 agent runs".
 
 ## 5. Done when
