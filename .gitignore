@@ -7,4 +7,5 @@ viewer/dist/
 *.db
 .env
 dist/
-study/results/
+*.db-wal
+*.db-shm
