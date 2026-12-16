@@ -90,3 +90,18 @@ if runs get long.
 - What changed: two detectors, `text_tool_call` and `no_tool_use`, plus `flightrec analyze` to re-run
   detectors on runs recorded before a detector existed. Fake scenarios `skip` and `text_call`
   reproduce the two llama3.1 failures offline.
+
+## Study pilot (2026-12-16, 60 runs on ram's Mac)
+
+- Pass rates: qwen2.5:7b 13/20, llama3.1 8/20, llama3.2:3b 1/20. Hard tasks (two pages, or
+  several file steps) failed most.
+- The detectors flagged only 4 of 38 failed runs (no false flags). Reading the 34 misses showed
+  patterns: answers with made-up names and numbers, placeholder text written to files, carrying on
+  after "file not found", empty final answers, and JSON "calls" to tools that do not exist.
+- Added `ignored_error`, `placeholder_arg`, `ungrounded_answer`; `no_exit` now counts an empty
+  answer; `text_tool_call` also catches invented tools. On the same 60 runs: 21 of 38 failures
+  flagged, still no false flags. These detectors were designed from these runs, so the honest test
+  is the 240 new runs (repeats 2 to 5); `summary.md` reports those separately.
+- What remains unflagged is mostly plain wrong answers (a wrong subtraction, a missed action item),
+  which only a task-specific check can catch, plus llama3.2 writing files without reading anything
+  first (a possible `blind_write` detector, not added because it needs read/write tool semantics).

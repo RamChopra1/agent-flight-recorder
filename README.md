@@ -133,11 +133,14 @@ often each model fails and how many failures the detectors catch.
 | `loop` | the same tool with the same arguments runs 3+ times, or two calls alternate A-B-A-B |
 | `cost_spike` | run cost is over 3x the median of that agent's last runs (needs 5 runs), or over `FLIGHTREC_COST_CAP` |
 | `retry_storm` | 3+ tool errors in a row, or the same failing call 3+ times |
-| `no_exit` | the run hit the step limit, raised, or did not end with a final answer |
+| `no_exit` | the run hit the step limit, raised, or did not end with a final (non-empty) answer |
 | `slow_step` | a step takes over 5x the agent's median for that tool or model (and over 100 ms) |
 | `context_bloat` | prompt tokens grow on every model call to over 4x the first call and over 1000 tokens |
 | `text_tool_call` | the model wrote a tool call as text (`{"name": "write_file", ...}` or `read_file(path=...)`) instead of making it |
 | `no_tool_use` | tools were offered but the model answered without calling any of them |
+| `ignored_error` | a tool failed and the agent went on to call other tools anyway (e.g. summarised a file it could not read) |
+| `placeholder_arg` | a tool got a placeholder (`[item name]`, `(contents of x)`) or an unevaluated call (`read_file(...)`) instead of real data |
+| `ungrounded_answer` | the answer states names or 4+ digit numbers found nowhere in the task or the tool results |
 
 `text_tool_call` came from a real run: on Ollama, llama3.1 wrote a `write_file` call as text on the
 file task, so the file was never written, and the run still ended "ok". `no_tool_use` covers the

@@ -59,7 +59,7 @@ def test_study_runs_resumes_and_reports(tmp_path, three_models, capsys):
 
 
 def test_failures_without_flags_are_listed_with_a_flow(tmp_path, monkeypatch, capsys):
-    wrong = Reply(content="The answer is 1999.")
+    wrong = Reply(content="I am not sure about that one.")  # wrong, but nothing made up
 
     def make_client(task, fake, model="fake-model"):
         # read the right page, then answer wrong: fails the check, and no detector fires

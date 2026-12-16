@@ -2,6 +2,7 @@ from factories import context, history, llm_step, make_run, tool_step
 from flightrec.detectors.bloat import context_bloat
 from flightrec.detectors.cost import cost_spike
 from flightrec.detectors.exit import no_exit
+from flightrec.detectors.grounding import ignored_error, placeholder_arg, ungrounded_answer
 from flightrec.detectors.loop import loop
 from flightrec.detectors.retry import retry_storm
 from flightrec.detectors.slow import slow_step
@@ -185,3 +186,74 @@ def test_no_tool_use_quiet_when_tools_ran_or_none_offered_or_text_call_explains_
     text = [answer_step(0, '{"name": "read_file", "arguments": {}}')]
     for steps in (used, no_tools, text):
         assert no_tool_use(context(steps)) == []
+
+
+# --- detectors added after the study pilot -------------------------------------------------
+
+
+def final(idx: int, content: str, evidence: list[dict]) -> Step:
+    step = llm_step(idx, answer=True, input={"messages": evidence, "tools": TOOLS})
+    step.output = {"message": {"content": content}}
+    return step
+
+
+def test_no_exit_flags_an_empty_answer():
+    (flag,) = no_exit(context([answer_step(0, "  ")]))
+    assert "empty answer" in flag.message
+
+
+def test_text_tool_call_flags_invented_tool_json():
+    (flag,) = text_tool_call(context([answer_step(0, '{"name": "wc", "parameters": {"x": 1}}')]))
+    assert "wc, a tool it does not have" in flag.message
+
+
+def test_ignored_error_when_agent_writes_after_a_failed_read():
+    steps = [
+        tool_step(0, name="read_file", args={"path": "report.txt"}, error="KeyError: 'report.txt'"),
+        tool_step(1, name="write_file", args={"path": "s.md", "content": "summary"}),
+    ]
+    (flag,) = ignored_error(context(steps))
+    assert "read_file failed" in flag.message and "write_file" in flag.message
+
+
+def test_ignored_error_quiet_when_agent_stops_or_recovers():
+    failed = tool_step(0, name="read_file", args={"path": "x"}, error="KeyError")
+    stopped = [failed, answer_step(1, "report.txt does not exist")]
+    recovered = [failed, tool_step(1, name="read_file", args={"path": "y"}), tool_step(2)]
+    assert ignored_error(context(stopped)) == []
+    assert ignored_error(context(recovered)) == []
+
+
+def test_placeholder_arg_flags_placeholders_and_unevaluated_calls():
+    for content in ("[item name]\n", "(contents of draft.txt)", 'read_file(path="a.txt")'):
+        steps = [
+            llm_step(0, input={"tools": TOOLS}),
+            tool_step(1, name="write_file", args={"path": "out.txt", "content": content}),
+        ]
+        (flag,) = placeholder_arg(context(steps))
+        assert "write_file was given" in flag.message
+
+
+def test_placeholder_arg_ignores_real_content():
+    steps = [
+        llm_step(0, input={"tools": TOOLS}),
+        tool_step(1, name="write_file", args={"path": "a.md", "content": "Send the [draft] today"}),
+    ]
+    assert placeholder_arg(context(steps)) == []
+
+
+EVIDENCE = [
+    {"role": "user", "content": "Who created the Glasswing language?"},
+    {"role": "tool", "content": "Glasswing was created by Ada Brandvold in 2031 at Varn."},
+]
+
+
+def test_ungrounded_answer_flags_names_and_numbers_not_in_tool_results():
+    steps = [tool_step(0), final(1, "It was created by David Ascher in 1998.", EVIDENCE)]
+    (flag,) = ungrounded_answer(context(steps))
+    assert "1998" in flag.message and "David" in flag.message
+
+
+def test_ungrounded_answer_quiet_for_grounded_and_computed_answers():
+    grounded = "The language was created by Ada Brandvold in 2031, so 12 years after."
+    assert ungrounded_answer(context([tool_step(0), final(1, grounded, EVIDENCE)])) == []

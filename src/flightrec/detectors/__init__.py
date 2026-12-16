@@ -8,6 +8,7 @@ from flightrec.detectors import (  # noqa: F401  (register)
     bloat,
     cost,
     exit,
+    grounding,
     loop,
     retry,
     slow,

@@ -42,7 +42,9 @@ def text_call(step: Step) -> str | None:
             found.append((match.start(), name))
     if found:
         return min(found)[1]
-    return None
+    # a JSON call to a tool the agent does not have, e.g. {"name": "wc", "parameters": {...}}
+    invented = re.search(r'"name"\s*:\s*"([\w.-]+)"\s*,\s*"(parameters|arguments)"\s*:', content)
+    return invented.group(1) if invented else None
 
 
 @detector
@@ -51,7 +53,10 @@ def text_tool_call(ctx: DetectionContext) -> list[Flag]:
     for step in ctx.steps:
         name = text_call(step)
         if name:
-            message = f"model wrote a {name} call as text instead of calling the tool"
+            if name in offered_tools(step):
+                message = f"model wrote a {name} call as text instead of calling the tool"
+            else:
+                message = f"model wrote a call to {name}, a tool it does not have, as text"
             flags.append(make_flag(ctx, "text_tool_call", "high", message, [step]))
     return flags
 

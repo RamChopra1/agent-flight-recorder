@@ -1,6 +1,7 @@
 """Turn the study's runs into a report: tables, flow diagrams and charts.
 
     uv run python study/analyze.py                   # writes study/results/summary.md (+ PNGs)
+    uv run python study/analyze.py --redetect        # first re-run today's detectors on every run
 
 Reads runs.csv (one row per run, with the pass/fail check) and study.db (every recorded step).
 Charts need matplotlib (`uv sync --group study`); without it the report is written without them.
@@ -198,6 +199,14 @@ def report(rows: list[dict[str, str]], store: Store, out: Path) -> str:
         f"- Recall: {pct(q['failed_flagged'], failed)} of failed runs got a flag.",
         f"- Precision: {pct(q['failed_flagged'], flagged)} of flagged runs really failed.",
     ]
+    held_out = [r for r in rows if int(r["repeat"]) > 1]
+    if held_out:
+        h = detector_quality(held_out)
+        parts += [
+            f"- On repeats 2 and later only (runs the detectors were not designed from):"
+            f" recall {pct(h['failed_flagged'], h['failed_flagged'] + h['failed_quiet'])},"
+            f" precision {pct(h['failed_flagged'], h['failed_flagged'] + h['passed_flagged'])}.",
+        ]
 
     parts += ["", "## How each model works (all runs merged)", ""]
     parts.append(
@@ -250,12 +259,27 @@ def _mean(rows: list[dict[str, str]], model: str, key: str) -> float:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, default=RESULTS, help="folder with runs.csv, study.db")
+    parser.add_argument(
+        "--redetect", action="store_true", help="re-run the detectors on every run first"
+    )
     args = parser.parse_args(argv)
     rows = load_rows(args.out / "runs.csv")
     if not rows:
         sys.exit("No runs yet. Run: uv run python study/run_study.py --pilot")
+    store = Store(args.out / "study.db")
+    if args.redetect:
+        from flightrec.detectors import analyze as run_detectors
+
+        for r in rows:
+            if r["run_id"]:
+                store.clear_flags(int(r["run_id"]))
+                run_detectors(store, int(r["run_id"]))
+    # flags come from the database, so detectors added after a run still count
+    names = store.flag_names_by_run()
+    for r in rows:
+        r["flags"] = ";".join(names.get(int(r["run_id"]), [])) if r["run_id"] else ""
     summary = args.out / "summary.md"
-    summary.write_text(report(rows, Store(args.out / "study.db"), args.out))
+    summary.write_text(report(rows, store, args.out))
     print(f"Wrote {summary}")
 
 
