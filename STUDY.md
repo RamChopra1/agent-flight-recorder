@@ -1,6 +1,6 @@
 # Study plan: what goes wrong in 300 agent runs
 
-Status: draft for review (2026-12-16). Nothing here is built yet.
+Status: built (2026-12-16), reviewed by ram. Next: the pilot on ram's Mac.
 
 ## Question
 
@@ -20,7 +20,7 @@ Two results come out of one study:
 | | Choice | Why |
 | --- | --- | --- |
 | Agents | `research-agent`, `file-agent` (the two in `examples/`) | Already instrumented; no adapters to write. Open-source agents can be a second round. |
-| Models | `llama3.1:8b`, `qwen2.5:7b`, `llama3.2:3b` | Two families, and a small model that should fail more often. All run on the M5 32 GB. |
+| Models | `llama3.1` (8B), `qwen2.5:7b`, `llama3.2:3b` | Two families, and a small model that should fail more often. All run on the M5 32 GB, one at a time. |
 | Tasks | 10 per agent, 20 in total | Enough variety that one odd task does not decide the result. |
 | Repeats | 5 per task and model | Models are random; repeats show how consistent each one is. |
 | Total | 2 agents x 10 tasks x 3 models x 5 repeats = **300 runs** | About 2 hours on the Mac at 10 to 30 s per run. |
@@ -57,7 +57,12 @@ run to `study/results/runs.csv`.
    - a list of **failed runs with no flag** (the misses), with links (`flightrec show <id>`)
    - 2 or 3 charts as PNG (pass rate by model; failure types by model)
 4. Fake-model scenarios for the new tasks, so the runner and analysis are tested offline in CI.
-5. Candidate new detector after the pilot: `ungrounded_answer`, for an answer that shares almost
+5. **Flow charts** (`flightrec flow`): Mermaid diagrams, which GitHub draws inside Markdown.
+   `flightrec flow 12` draws one run step by step, flagged steps in red. `flightrec flow --agent
+   file-agent` merges many runs into one map with counts on the arrows ("what usually happens
+   next"). `summary.md` includes one merged map per agent and model, so the README shows at a
+   glance how llama and qwen behave differently.
+6. Candidate new detector after the pilot: `ungrounded_answer`, for an answer that shares almost
    nothing with what the tools returned. Built only if the pilot shows the failure is common.
 
 ## How it runs (ram, on the Mac)
@@ -65,7 +70,7 @@ run to `study/results/runs.csv`.
 ```bash
 git pull
 uv sync
-ollama pull llama3.1:8b
+ollama pull llama3.1
 ollama pull qwen2.5:7b
 ollama pull llama3.2:3b
 uv run python study/run_study.py --pilot
@@ -76,7 +81,11 @@ uv run python study/analyze.py
 
 1. **Pilot:** 20 tasks x 3 models x 1 repeat = 60 runs, about 20 minutes. Check that the tasks
    and checks make sense, fix anything broken.
-2. **Full run:** the remaining 240 runs, about 1.5 to 2 hours. The Mac must stay awake (plugged in).
+2. **Full run:** the remaining 240 runs, about 1.5 to 2 hours. Keep the Mac awake and plugged in
+   (`caffeinate -i uv run python study/run_study.py`). Do not run it at the same time as another
+   benchmark that uses Ollama (such as the MCP memory server's): both would slow down and the
+   timing numbers would be wrong. Results go to `study/results/` (`runs.csv`, `study.db`,
+   `summary.md`, charts).
 3. **Hand check (about 30 minutes, ram):** look at 30 random runs in the viewer and agree or disagree
    with the automatic pass/fail. This tells us how far to trust the checks.
 4. **Write-up:** results section in the README, charts, and a LinkedIn post.

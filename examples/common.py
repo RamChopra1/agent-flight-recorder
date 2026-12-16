@@ -58,15 +58,23 @@ def run_agent(
     client: Any,
     tools: dict[str, Callable[..., str]],
     specs: list[dict[str, Any]],
+    metadata: dict[str, Any] | None = None,
+    max_steps: int = MAX_STEPS,
+    on_run: Callable[[Any], None] | None = None,
 ) -> str | None:
-    """Ask the model, run the tools it picks, repeat until it answers or steps run out."""
+    """Ask the model, run the tools it picks, repeat until it answers or steps run out.
+
+    on_run receives the open run handle (its .id is the run id), for callers that need it.
+    """
     client = flightrec.instrument(client)
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": task},
     ]
-    with flightrec.run(task, agent=agent) as run:
-        for _ in range(MAX_STEPS):
+    with flightrec.run(task, agent=agent, metadata=metadata) as run:
+        if on_run:
+            on_run(run)
+        for _ in range(max_steps):
             response = client.chat.completions.create(
                 model=model or default_model(), messages=messages, tools=specs
             )

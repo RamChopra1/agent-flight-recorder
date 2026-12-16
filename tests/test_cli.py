@@ -59,3 +59,18 @@ def test_analyze_reruns_detectors_without_duplicating_flags(store, config):
     assert "run 1:" in result.output and "loop" in result.output
     loops = [f for f in store.get_flags(1) if f.detector == "loop"]
     assert len(loops) == 1
+
+
+def test_flow_prints_mermaid_for_a_run_and_an_agent(store, config):
+    @flightrec.tool
+    def ping() -> str:
+        return "pong"
+
+    with flightrec.run("t", agent="flow-agent", config=config):
+        ping()
+    db = ["--db", str(config.db_path)]
+    one = runner.invoke(app, ["flow", "1", *db])
+    merged = runner.invoke(app, ["flow", "--agent", "flow-agent", *db])
+    assert one.exit_code == 0 and "```mermaid" in one.output and "ping" in one.output
+    assert merged.exit_code == 0 and "flowchart LR" in merged.output
+    assert runner.invoke(app, ["flow", *db]).exit_code == 1

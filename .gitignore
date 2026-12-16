@@ -7,3 +7,4 @@ viewer/dist/
 *.db
 .env
 dist/
+study/results/

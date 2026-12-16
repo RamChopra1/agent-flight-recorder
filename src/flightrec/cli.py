@@ -119,6 +119,32 @@ def analyze(
 
 
 @app.command()
+def flow(
+    run_id: Annotated[int | None, typer.Argument(help="One run, step by step.")] = None,
+    db: DbOption = None,
+    agent: Annotated[str | None, typer.Option(help="Merge all runs of this agent.")] = None,
+    markdown: Annotated[bool, typer.Option(help="Wrap in a ```mermaid block.")] = True,
+) -> None:
+    """Print a Mermaid flowchart (GitHub renders these) of one run, or of all runs of an agent."""
+    from flightrec.flow import fenced, run_flow, transition_flow
+
+    store = _open(db)
+    if run_id is not None:
+        run = _need_run(store, run_id)
+        diagram = run_flow(run, store.get_steps(run_id), store.get_flags(run_id))
+    elif agent:
+        runs = [r for r in store.list_runs(agent=agent, limit=1_000_000) if r.id]
+        if not runs:
+            console.print(f"[red]no runs for agent {agent}[/red]")
+            raise typer.Exit(1)
+        diagram = transition_flow(((r, store.get_steps(r.id or 0)) for r in runs), agent)
+    else:
+        console.print("[red]give a RUN_ID or --agent NAME[/red]")
+        raise typer.Exit(1)
+    print(fenced(diagram) if markdown else diagram)
+
+
+@app.command()
 def replay(
     run_id: int,
     entry: Annotated[

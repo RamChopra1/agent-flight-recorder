@@ -96,6 +96,36 @@ def my_agent(task: str, *, model=None, system_prompt=None):
 - `prices.json` is an example table (USD per million tokens). Check current prices for the models you
   use and point `FLIGHTREC_PRICES` at your own copy.
 
+## How it fits together
+
+```mermaid
+flowchart LR
+    agent["your agent"] -->|model calls| inst["instrument(client)"]
+    agent -->|tool calls| tool["@flightrec.tool"]
+    inst --> rec["recorder"]
+    tool --> rec
+    rec --> db[("SQLite: runs, steps, flags")]
+    db --> det["detectors"] --> db
+    db --> cli["CLI"]
+    db --> api["JSON API"] --> viewer["React viewer"]
+    db --> flow["flow charts (Mermaid)"]
+    db --> otel["OpenTelemetry export"]
+    db --> replay["replay with recorded tool results"] --> db
+```
+
+## Flow charts
+
+`flightrec flow RUN_ID` prints a Mermaid flowchart of one run (GitHub draws these in Markdown),
+with flagged steps in red. `flightrec flow --agent NAME` merges every run of an agent into one map,
+with counts on the arrows, to show what the agent usually does next. Paste the output into any
+`.md` file on GitHub.
+
+## Study
+
+[STUDY.md](STUDY.md) runs 20 checked tasks x 3 local models x 5 repeats (300 runs) to measure how
+often each model fails and how many failures the detectors catch.
+`uv run python study/run_study.py --pilot` then `uv run python study/analyze.py`.
+
 ## Detectors
 
 | Flag | Fires when |
@@ -125,6 +155,7 @@ flightrec runs [--agent NAME] [--flagged]      list runs
 flightrec show RUN_ID                          steps, costs and flags of one run
 flightrec flags [--run RUN_ID]                 all flags
 flightrec analyze [RUN_ID ...]                 run the detectors again (all runs if none given)
+flightrec flow RUN_ID | --agent NAME           Mermaid flowchart of a run, or of all runs of an agent
 flightrec replay RUN_ID --entry FILE_OR_MODULE [--model M] [--system-prompt-file P] [--live-tools]
 flightrec serve [--port 8765]                  web viewer + JSON API
 flightrec export RUN_ID [--otlp]               OpenTelemetry spans: JSON to stdout, or OTLP/HTTP

@@ -28,6 +28,10 @@ dev = [
     "httpx>=0.27",
     "opentelemetry-exporter-otlp-proto-http>=1.24",
 ]
+study = ["matplotlib>=3.8"]
+
+[tool.uv]
+default-groups = ["dev", "study"]
 
 [build-system]
 requires = ["hatchling"]

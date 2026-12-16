@@ -190,6 +190,17 @@ class Store:
                 [(f.run_id, f.detector, f.severity, f.message, _dumps(f.step_ids)) for f in flags],
             )
 
+    def update_metadata(self, run_id: int, extra: dict[str, Any]) -> None:
+        """Merge extra keys into a run's metadata, for example a result checked after the run."""
+        run = self.get_run(run_id)
+        if run is None:
+            raise LookupError(f"run {run_id} not found")
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE runs SET metadata_json = ? WHERE id = ?",
+                (_dumps({**run.metadata, **extra}), run_id),
+            )
+
     def clear_flags(self, run_id: int) -> None:
         with self._connect() as conn:
             conn.execute("DELETE FROM flags WHERE run_id = ?", (run_id,))
