@@ -152,7 +152,11 @@ def answer_step(idx: int, content: str) -> Step:
 
 
 def test_text_tool_call_flags_json_call_written_as_text():
-    content = 'Use it like: {"name": "write_file", "parameters": {"path": "summary.md"}}'
+    # the real llama3.1 reply: a write_file call whose content mentions read_file(...)
+    content = (
+        'The correct way to use it is: {"name": "write_file", "parameters":'
+        ' {"content": "read_file(path=\'notes.txt\')", "path": "summary.md"}}'
+    )
     (flag,) = text_tool_call(context([answer_step(0, content)]))
     assert "write_file call as text" in flag.message
 

@@ -30,13 +30,18 @@ def text_call(step: Step) -> str | None:
     content = step.message.get("content")
     if not isinstance(content, str):
         return None
+    # prefer a JSON call ({"name": "write_file", ...}); its arguments may mention other tools
     for name in offered_tools(step):
-        tool = re.escape(name)
-        # {"name": "write_file", "parameters": {...}}  or  write_file(path="a.md")
-        if re.search(rf'"name"\s*:\s*"{tool}"', content) or re.search(
-            rf'\b{tool}\s*\(\s*(\w+\s*=|["{{])', content
-        ):
+        if re.search(rf'"name"\s*:\s*"{re.escape(name)}"', content):
             return name
+    # else the earliest python-style call, such as read_file(path="a.md")
+    found = []
+    for name in offered_tools(step):
+        match = re.search(rf'\b{re.escape(name)}\s*\(\s*(\w+\s*=|["{{])', content)
+        if match:
+            found.append((match.start(), name))
+    if found:
+        return min(found)[1]
     return None
 
 
