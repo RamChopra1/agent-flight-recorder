@@ -1,6 +1,6 @@
 # Study plan: what goes wrong in 300 agent runs
 
-Status: built (2026-12-16), reviewed by ram. Next: the pilot on ram's Mac.
+Status: done (2026-12-16). 300 runs on ram's Mac; results in the README and study/results/.
 
 ## Question
 

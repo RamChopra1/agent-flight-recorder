@@ -96,6 +96,41 @@ def my_agent(task: str, *, model=None, system_prompt=None):
 - `prices.json` is an example table (USD per million tokens). Check current prices for the models you
   use and point `FLIGHTREC_PRICES` at your own copy.
 
+## Results: 300 agent runs on 3 local models
+
+20 tasks with automatic checks ([STUDY.md](STUDY.md)) x 3 models x 5 repeats, run with Ollama on a
+MacBook (M5, 32 GB). Full report: [study/results/summary.md](study/results/summary.md).
+
+| model | research tasks | file tasks | all |
+| --- | --- | --- | --- |
+| qwen2.5:7b | 37/50 | 24/50 | **61/100** |
+| llama3.1 (8B) | 42/50 | 4/50 | **46/100** |
+| llama3.2:3b | 0/50 | 5/50 | **5/100** |
+
+![Pass rate by model](study/results/pass_rate.png)
+
+What the runs showed:
+
+- **Each model fails in its own way.** llama3.1 was the best researcher but almost never finished a
+  file task: it wrote tool calls as text (12 runs) or wrote placeholders such as
+  `read_file(path="a.txt")` into files. llama3.2:3b searched, skipped reading, and made up answers
+  (24 runs flagged `ungrounded_answer`). qwen2.5:7b failed more quietly: empty answers, a dropped
+  `name=` in a config file, the wrong items from a CSV.
+- **Five tasks no model ever passed**: counting words in a short poem, fixing one typo without
+  damaging the rest of a config file, copying a file exactly, filtering a CSV by a number, and
+  saying "that file does not exist" instead of inventing a summary of it.
+- **The detectors never raised a false alarm** (80 of 80 flagged runs really failed) but flagged
+  only 43% of failures; 39% on the 240 runs that the newer detectors were not designed from. The
+  pilot drove the detector count from 6 to 9 and recall on the pilot from 4/38 to 21/38.
+- **Most unflagged failures look like success**: a plausible wrong number, a summary missing one
+  item. Nothing in the trace looks odd, so only a task-specific check catches them. Tracing tells
+  you *how* a run went; it takes an evaluation to tell you *whether it was right*.
+
+![Failures caught by the detectors](study/results/detector_catch.png)
+
+Limits: two small home-made agents, Ollama default settings, 5 repeats per task, and made-up facts
+in the research tasks. Read the numbers as tendencies, not universal rates.
+
 ## How it fits together
 
 ```mermaid
