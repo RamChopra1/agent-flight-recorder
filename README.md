@@ -142,7 +142,7 @@ uv run ruff check .
 ```
 
 Tests run offline against a scripted fake model. To rebuild the viewer: `cd viewer && npm install && npm run build`,
-then copy `viewer/dist` into `src/flightrec/static`. Design notes: [docs/design.md](docs/design.md).
+then copy `viewer/dist` into `src/flightrec/static`. Design notes: [docs/design.md](docs/design.md). The job posts that inspired it: [docs/inspiration.md](docs/inspiration.md).
 
 ## How it compares
 
