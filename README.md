@@ -7,6 +7,10 @@ and replays a failed run with a changed prompt or model to check that a fix work
 I tested it on 300 runs of three local models: every flag it raised was a real failure, and it
 caught 43% of all failures without knowing the right answers.
 
+| Runs, with automatic flags | One run, step by step | Replay: before vs. after a fix |
+| --- | --- | --- |
+| ![Run list](docs/img/viewer-runs.png) | ![One run](docs/img/viewer-run.png) | ![Compare two runs](docs/img/viewer-compare.png) |
+
 ## How it fits together
 
 ```mermaid
